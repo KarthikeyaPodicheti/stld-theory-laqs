@@ -1,0 +1,576 @@
+﻿<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STLD — Top 15 Numericals</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: transparent; color: var(--foreground); font-family: var(--font-sans); font-size: var(--font-size); line-height: 1.5; }
+  :root{
+    --foreground:#1c1c1c; --muted-foreground:#666; --background:#fff; --card:#fff; --muted:#f2f2f2; --border:#d4d4d4;
+    --primary:#84cc16; --chart-1:#84cc16; --chart-2:#3b82f6; --chart-3:#f59e0b; --chart-4:#a855f7; --chart-5:#ef4444;
+    --surface-selected:#eef6ff; --font-sans:"Segoe UI",Arial,sans-serif; --font-mono:Consolas,monospace; --font-size:15px; --radius:10px;
+  }
+  html[data-theme="dark"]{
+    --foreground:#ededed; --muted-foreground:#a3a3a3; --background:#0a0a0a; --card:#141414; --muted:#1f1f1f; --border:#333333;
+    --primary:#a3e635; --chart-1:#a3e635; --chart-2:#60a5fa; --chart-3:#fbbf24; --chart-4:#c084fc; --chart-5:#f87171;
+    --surface-selected:#1e293b;
+  }
+  html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:var(--foreground);}
+  body{max-width:980px;margin:0 auto;padding:18px 16px;background:var(--background);}
+  .wrap { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  .head { display: grid; gap: 4px; }
+  .head h2 { margin: 0; font-size: 1.15em; font-weight: 650; }
+  .muted { color: var(--muted-foreground); font-size: 12px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+  .flow span { background: var(--muted); border-radius: var(--radius); padding: 3px 8px; }
+  .flow i { color: var(--muted-foreground); font-style: normal; }
+  .unit { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; color: var(--muted-foreground); }
+  .unit::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 7px; min-width: 0; }
+  .q { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin: 0; font-size: 14px; font-weight: 650; }
+  .mk { font-size: 11px; font-weight: 500; white-space: nowrap; color: var(--muted-foreground); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; }
+  .steps { display: grid; gap: 4px; font-size: 13.5px; }
+  .steps p { margin: 0; }
+  .ans { background: var(--muted); border-left: 3px solid var(--primary); padding: 7px 10px; border-radius: 4px; font-size: 13.5px; }
+  b { font-weight: 650; }
+  figure { margin: 2px 0 0; background: var(--muted); border-radius: calc(var(--radius) - 2px); padding: 10px 10px 8px; display: grid; gap: 6px; min-width: 0; }
+  figure svg { width: 100%; height: auto; display: block; color: var(--foreground); max-width: 660px; margin: 0 auto; }
+  figcaption { font-size: 11.5px; color: var(--muted-foreground); text-align: center; }
+  .tbl { overflow-x: auto; max-width: 100%; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th, td { border: 1px solid var(--border); padding: 3px 6px; text-align: center; }
+  th { background: var(--muted); font-weight: 600; }
+  td.l, th.l { text-align: left; }
+  .mono { font-family: var(--font-mono); }
+  .km { width: auto; margin: 0 auto; }
+  .km td, .km th { width: 52px; height: 34px; font-family: var(--font-mono); }
+  .km th:first-child { width: 64px; }
+  .g1 { background: rgba(96,165,250,.22); }
+  .g2 { background: rgba(163,230,53,.18); }
+  .g3 { background: rgba(251,191,36,.18); }
+  .g4 { background: rgba(192,132,252,.18); }
+  .theme-toggle{display:flex;justify-content:flex-end;margin-top:2px;}
+  .theme-toggle button{font:inherit;font-size:12px;font-weight:600;color:var(--foreground);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px;cursor:pointer;}
+  .theme-toggle button:hover{border-color:var(--primary);}
+  a { color: var(--primary); }
+  svg text { font-family: var(--font-mono); font-size: 11px; fill: currentColor; }
+  .t9 { font-size: 9px; } .t10 { font-size: 10px; } .tc { text-anchor: middle; }
+  .w { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .box { fill: var(--card); stroke: currentColor; stroke-width: 1.8; }
+  @media (max-width: 460px) {
+    .card { padding: 10px 11px; }
+    .q { flex-direction: column; gap: 2px; }
+    .steps, .ans { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="head">
+    <h2>STLD (1ES301EC) — Top 15 Numericals</h2>
+    <div class="muted">Exam: Thu 24 Dec 2026, 2–5 pm · 3 per unit · Step-by-step exam answers</div>
+    <div class="muted">Write: formula → steps → table/diagram → boxed answer.</div>
+    <div class="flow"><span>Formula</span><i>→</i><span>Steps</span><i>→</i><span>Table / diagram</span><i>→</i><span>Answer</span></div>
+    <div class="theme-toggle"><button id="themeBtn" type="button">☀ Light mode</button></div>
+  </div>
+
+  <!-- ================= UNIT I ================= -->
+  <div class="unit">Unit I — Number systems and codes</div>
+
+  <div class="card">
+    <h3 class="q"><span>N1. Convert (A0F9.0EB)<sub>16</sub> to decimal, binary and octal.</span><span class="mk">4M · Jan 2025</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> Write the hex values: A = 10, F = 15, B = 11.</p>
+      <p><b>Step 2 — decimal:</b> A0F9 = 10×16<sup>3</sup> + 0×16<sup>2</sup> + 15×16 + 9 = 40960 + 0 + 240 + 9 = <b>41209</b>.</p>
+      <p><b>Fraction:</b> 0.EB = 14/16 + 11/256 = 0.875 + 0.04296875 = <b>0.91796875</b>.</p>
+      <p><b>Step 3 — binary:</b> change each hex digit into 4 bits.</p>
+      <p><b>Step 4 — octal:</b> group the binary bits in 3s from the point.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table>
+          <tr><th>Hex</th><th>A</th><th>0</th><th>F</th><th>9</th><th>.</th><th>E</th><th>B</th></tr>
+          <tr><td>Binary</td><td class="mono">1010</td><td class="mono">0000</td><td class="mono">1111</td><td class="mono">1001</td><td>.</td><td class="mono">1110</td><td class="mono">1011</td></tr>
+        </table>
+      </div>
+      <figcaption>Each hex digit = 4 binary bits.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> Decimal = <b>41209.91796875</b> · Binary = <b>1010000011111001.11101011<sub>2</sub></b> · Octal = <b>120371.726<sub>8</sub></b>.</div>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>N2. Using 2's complement, find (i) 110110 − 10110 (ii) 10110 − 11010.</span><span class="mk">4M · Jan 2025</span></h3>
+    <div class="steps">
+      <p><b>Rule:</b> A − B = A + (2's complement of B). If a carry comes out, throw it away.</p>
+      <p><b>(i)</b> Use 6 bits. 10110 = 010110.</p>
+      <p>2's complement of 010110: 1's complement = 101001, add 1 → <b>101010</b>.</p>
+      <p>Add: 110110 + 101010 = <b>1 100000</b>. Throw away the carry → <b>100000<sub>2</sub> = 32</b>.</p>
+      <p><b>(ii)</b> Use 5 bits. 2's complement of 11010: 1's complement = 00101, add 1 → <b>00110</b>.</p>
+      <p>Add: 10110 + 00110 = <b>11100</b>. In 5-bit 2's complement, 11100 = 28 − 32 = <b>−4</b>.</p>
+    </div>
+    <div class="ans"><b>Answer:</b> (i) <b>100000<sub>2</sub> = 32</b> · (ii) <b>11100<sub>2</sub> = −4</b>.</div>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>N3. Subtract 1321 from 5250 using 10's complement.</span><span class="mk">4M · Bank</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> 10's complement of 1321 = 10000 − 1321 = <b>8679</b>.</p>
+      <p><b>Step 2:</b> Add 5250 + 8679 = <b>13929</b>.</p>
+      <p><b>Step 3:</b> Throw away the carry 1. The answer is <b>3929</b>.</p>
+      <p><b>Check:</b> 5250 − 1321 = 3929. Correct.</p>
+    </div>
+    <div class="ans"><b>Answer: 3929.</b></div>
+  </div>
+
+  <!-- ================= UNIT II ================= -->
+  <div class="unit">Unit II — K-map minimization</div>
+
+  <div class="card">
+    <h3 class="q"><span>N4. Minimize f(w,x,y,z) = Σ(0,2,4,5,6,7,8,12) using a 4-variable K-map.</span><span class="mk">4M · Jan 2025</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> Draw the K-map. Rows = wx, columns = yz, in Gray order 00, 01, 11, 10.</p>
+      <p><b>Step 2:</b> Put 1 in the cells of the given minterms.</p>
+      <p><b>Step 3:</b> Make the biggest groups:</p>
+      <p>• Row 01 has four 1s → <b>w'x</b>.</p>
+      <p>• Column 00 has four 1s → <b>y'z'</b>.</p>
+      <p>• Cells 0, 2, 4, 6 form a group → <b>w'y'</b>.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table class="km">
+          <tr><th>wx \ yz</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+          <tr><th>00</th><td class="g3">1</td><td>0</td><td>0</td><td class="g3">1</td></tr>
+          <tr><th>01</th><td class="g1 g3">1</td><td class="g1">1</td><td class="g1">1</td><td class="g1 g3">1</td></tr>
+          <tr><th>11</th><td class="g2">1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><th>10</th><td class="g2">1</td><td>0</td><td>0</td><td>0</td></tr>
+        </table>
+      </div>
+      <figcaption>Blue = row 01 (w'x) · Green = column 00 (y'z') · Yellow = cells 0,2,4,6 (w'y').</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> f = <b>w'x + w'y' + y'z'</b>.</div>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>N5. Simplify F(A,B,C,D) = Σ(1,3,4,5,6,7,8) + d(10,11,12,13,14,15).</span><span class="mk">4M · Bank</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> Put 1 for the minterms and <b>d</b> for the don't-cares.</p>
+      <p><b>Step 2:</b> Use d as 1 only when it makes a bigger group.</p>
+      <p><b>Step 3:</b> Groups:</p>
+      <p>• Row 01 has four 1s → <b>A'B</b>.</p>
+      <p>• Cells 1, 3, 5, 7 → <b>A'D</b>.</p>
+      <p>• Cells 8, 10, 12, 14 → <b>AD'</b>.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table class="km">
+          <tr><th>AB \ CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+          <tr><th>00</th><td>0</td><td class="g2">1</td><td class="g2">1</td><td>0</td></tr>
+          <tr><th>01</th><td class="g1">1</td><td class="g1 g2">1</td><td class="g1 g2">1</td><td class="g1">1</td></tr>
+          <tr><th>11</th><td class="g3">d</td><td>d</td><td>d</td><td class="g3">d</td></tr>
+          <tr><th>10</th><td class="g3">1</td><td>0</td><td>d</td><td class="g3">d</td></tr>
+        </table>
+      </div>
+      <figcaption>Blue = A'B · Green = A'D · Yellow = AD'.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> F = <b>A'B + A'D + AD' = A'(B + D) + AD'</b>.</div>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>N6. Find minimal SOP and POS for F(W,X,Y,Z) = Σ(1,2,3,5,13) + d(6,7,8,9,11,15).</span><span class="mk">8M · Bank</span></h3>
+    <div class="steps">
+      <p><b>SOP — group the 1s:</b></p>
+      <p>• Cells 1, 3, 5, 7 → <b>W'Z</b>.</p>
+      <p>• Cells 2, 3, 6, 7 → <b>W'Y</b>.</p>
+      <p>• Cells 5, 7, 13, 15 → <b>XZ</b>.</p>
+      <p><b>POS — group the 0s:</b></p>
+      <p>• Column 00 (0, 4, 12, 8) → <b>(Y + Z)</b>.</p>
+      <p>• Cells 8, 10, 12, 14 → <b>(W' + Z)</b>.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table class="km">
+          <tr><th>WX \ YZ</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+          <tr><th>00</th><td>0</td><td class="g1">1</td><td class="g1 g2">1</td><td class="g2">1</td></tr>
+          <tr><th>01</th><td>0</td><td class="g1 g3">1</td><td class="g1 g2 g3">d</td><td class="g2 g3">d</td></tr>
+          <tr><th>11</th><td class="g4">0</td><td class="g3">1</td><td class="g3">d</td><td class="g4">0</td></tr>
+          <tr><th>10</th><td class="g4">d</td><td>d</td><td>d</td><td class="g4">0</td></tr>
+        </table>
+      </div>
+      <figcaption>Blue = W'Z · Green = W'Y · Yellow = XZ · Purple = POS groups.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> SOP = <b>W'Z + W'Y + XZ</b> · POS = <b>(Y + Z)(W' + Z)</b>.</div>
+  </div>
+
+  <!-- ================= UNIT III ================= -->
+  <div class="unit">Unit III — Combinational design</div>
+
+  <div class="card">
+    <h3 class="q"><span>N7. Design a 2-bit magnitude comparator for A1A0 and B1B0.</span><span class="mk">8M · Jan 2025</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> Compare the first bits A1 and B1.</p>
+      <p><b>Step 2:</b> If A1 &gt; B1, then A &gt; B. If A1 &lt; B1, then A &lt; B.</p>
+      <p><b>Step 3:</b> If A1 = B1, compare A0 and B0.</p>
+      <p><b>Equations:</b></p>
+      <p>• A = B: <b>(A1 XNOR B1)(A0 XNOR B0)</b></p>
+      <p>• A &gt; B: <b>A1B1' + (A1 XNOR B1)A0B0'</b></p>
+      <p>• A &lt; B: <b>A1'B1 + (A1 XNOR B1)A0'B0</b></p>
+      <p>Here <b>XNOR</b> means 1 when the two bits are equal.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table>
+          <tr><th>A1</th><th>A0</th><th>B1</th><th>B0</th><th>A &gt; B</th><th>A = B</th><th>A &lt; B</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+        </table>
+      </div>
+      <figcaption>Truth table of the 2-bit comparator.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 460 160">
+        <text x="10" y="55" class="t10">A1 A0</text><text x="10" y="105" class="t10">B1 B0</text>
+        <line x1="70" y1="50" x2="150" y2="50" class="w" marker-end="url(#arr)"/>
+        <line x1="70" y1="100" x2="150" y2="100" class="w" marker-end="url(#arr)"/>
+        <rect x="150" y="35" width="160" height="80" rx="6" class="box"/>
+        <text x="230" y="70" class="tc">2-bit</text><text x="230" y="86" class="tc">comparator</text>
+        <line x1="310" y1="50" x2="390" y2="50" class="w" marker-end="url(#arr)"/><text x="398" y="54" class="t10">A &gt; B</text>
+        <line x1="310" y1="75" x2="390" y2="75" class="w" marker-end="url(#arr)"/><text x="398" y="79" class="t10">A = B</text>
+        <line x1="310" y1="100" x2="390" y2="100" class="w" marker-end="url(#arr)"/><text x="398" y="104" class="t10">A &lt; B</text>
+      </svg>
+      <figcaption>Block diagram. Draw the equations with XNOR, AND and OR gates.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> Use the three equations above. Compare A1 with B1 first; if they are equal, compare A0 with B0.</div>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>N8. Implement F(A,B,C,D) = Σ(2,5,8,9,10,14,15) using an 8×1 MUX.</span><span class="mk">4M · Bank</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> Use A, B, C as the three select lines. D is the data input.</p>
+      <p><b>Step 2:</b> For each ABC, find F when D = 0 and when D = 1.</p>
+      <p><b>Step 3:</b> If F is 0 for both, data = 0. If F is 1 for both, data = 1. If F follows D, data = D. If F is opposite to D, data = D'.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table>
+          <tr><th>ABC</th><th>Minterm D=0</th><th>Minterm D=1</th><th>F when D=0</th><th>F when D=1</th><th>Data input</th></tr>
+          <tr><td>000</td><td>0</td><td>1</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+          <tr><td>001</td><td>2</td><td>3</td><td>1</td><td>0</td><td><b>D'</b></td></tr>
+          <tr><td>010</td><td>4</td><td>5</td><td>0</td><td>1</td><td><b>D</b></td></tr>
+          <tr><td>011</td><td>6</td><td>7</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+          <tr><td>100</td><td>8</td><td>9</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+          <tr><td>101</td><td>10</td><td>11</td><td>1</td><td>0</td><td><b>D'</b></td></tr>
+          <tr><td>110</td><td>12</td><td>13</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+          <tr><td>111</td><td>14</td><td>15</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+        </table>
+      </div>
+      <figcaption>MUX data inputs: D0=0, D1=D', D2=D, D3=0, D4=1, D5=D', D6=0, D7=1.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 420 220">
+        <text x="8" y="30" class="t10">D0 = 0</text><text x="8" y="52" class="t10">D1 = D'</text><text x="8" y="74" class="t10">D2 = D</text><text x="8" y="96" class="t10">D3 = 0</text>
+        <text x="8" y="118" class="t10">D4 = 1</text><text x="8" y="140" class="t10">D5 = D'</text><text x="8" y="162" class="t10">D6 = 0</text><text x="8" y="184" class="t10">D7 = 1</text>
+        <line x1="70" y1="26" x2="140" y2="26" class="w"/><line x1="70" y1="48" x2="140" y2="48" class="w"/><line x1="70" y1="70" x2="140" y2="70" class="w"/><line x1="70" y1="92" x2="140" y2="92" class="w"/>
+        <line x1="70" y1="114" x2="140" y2="114" class="w"/><line x1="70" y1="136" x2="140" y2="136" class="w"/><line x1="70" y1="158" x2="140" y2="158" class="w"/><line x1="70" y1="180" x2="140" y2="180" class="w"/>
+        <rect x="140" y="12" width="120" height="190" rx="6" class="box"/>
+        <text x="200" y="100" class="tc">8 × 1</text><text x="200" y="116" class="tc">MUX</text>
+        <line x1="260" y1="105" x2="340" y2="105" class="w" marker-end="url(#arr)"/><text x="348" y="109" class="t10">F</text>
+        <text x="160" y="216" class="t10">S2=A  S1=B  S0=C</text>
+      </svg>
+      <figcaption>Connect the data inputs as shown. Select lines are A, B, C.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> D0=0, D1=D', D2=D, D3=0, D4=1, D5=D', D6=0, D7=1.</div>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>N9. Design a 3-to-8 decoder with truth table and logic gates.</span><span class="mk">4M · Bank</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> A decoder turns 3 input bits into 8 output lines.</p>
+      <p><b>Step 2:</b> Only one output is 1 for each input. The other seven outputs are 0.</p>
+      <p><b>Step 3:</b> Each output is one minterm:</p>
+      <p>Y0=A'B'C', Y1=A'B'C, Y2=A'BC', Y3=A'BC, Y4=AB'C', Y5=AB'C, Y6=ABC', Y7=ABC.</p>
+      <p><b>Step 4:</b> Use three NOT gates for A', B', C' and eight 3-input AND gates.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table>
+          <tr><th>A</th><th>B</th><th>C</th><th>Y0</th><th>Y1</th><th>Y2</th><th>Y3</th><th>Y4</th><th>Y5</th><th>Y6</th><th>Y7</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+        </table>
+      </div>
+      <figcaption>3-to-8 decoder truth table.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 420 180">
+        <text x="10" y="55" class="t10">A</text><text x="10" y="85" class="t10">B</text><text x="10" y="115" class="t10">C</text>
+        <line x1="30" y1="50" x2="120" y2="50" class="w" marker-end="url(#arr)"/>
+        <line x1="30" y1="80" x2="120" y2="80" class="w" marker-end="url(#arr)"/>
+        <line x1="30" y1="110" x2="120" y2="110" class="w" marker-end="url(#arr)"/>
+        <rect x="120" y="30" width="120" height="110" rx="6" class="box"/>
+        <text x="180" y="80" class="tc">3-to-8</text><text x="180" y="96" class="tc">decoder</text>
+        <line x1="240" y1="40" x2="330" y2="40" class="w" marker-end="url(#arr)"/><text x="338" y="44" class="t10">Y0</text>
+        <line x1="240" y1="55" x2="330" y2="55" class="w" marker-end="url(#arr)"/><text x="338" y="59" class="t10">Y1</text>
+        <line x1="240" y1="70" x2="330" y2="70" class="w" marker-end="url(#arr)"/><text x="338" y="74" class="t10">Y2</text>
+        <line x1="240" y1="85" x2="330" y2="85" class="w" marker-end="url(#arr)"/><text x="338" y="89" class="t10">Y3</text>
+        <line x1="240" y1="100" x2="330" y2="100" class="w" marker-end="url(#arr)"/><text x="338" y="104" class="t10">Y4</text>
+        <line x1="240" y1="115" x2="330" y2="115" class="w" marker-end="url(#arr)"/><text x="338" y="119" class="t10">Y5</text>
+        <line x1="240" y1="130" x2="330" y2="130" class="w" marker-end="url(#arr)"/><text x="338" y="134" class="t10">Y6</text>
+        <line x1="240" y1="145" x2="330" y2="145" class="w" marker-end="url(#arr)"/><text x="338" y="149" class="t10">Y7</text>
+      </svg>
+      <figcaption>Block diagram. Inside, draw three NOT gates and eight 3-input AND gates.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> Y0 to Y7 are the eight minterms. Only the selected output is 1.</div>
+  </div>
+
+  <!-- ================= UNIT IV ================= -->
+  <div class="unit">Unit IV — Sequential design</div>
+
+  <div class="card">
+    <h3 class="q"><span>N10. Design a Mod-10 synchronous counter using JK flip-flops.</span><span class="mk">8M · Bank</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> Count 0000 to 1001 (0 to 9), then go back to 0000.</p>
+      <p><b>Step 2:</b> Use four JK flip-flops: A = Q3 (MSB), B = Q2, C = Q1, D = Q0 (LSB).</p>
+      <p><b>Step 3:</b> Write the present state, next state and JK inputs. X means don't care.</p>
+      <p><b>Step 4:</b> Use K-maps to get the J and K equations.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table>
+          <tr><th>State</th><th>Next</th><th>JA</th><th>KA</th><th>JB</th><th>KB</th><th>JC</th><th>KC</th><th>JD</th><th>KD</th></tr>
+          <tr><td>0000</td><td>0001</td><td>0</td><td>X</td><td>0</td><td>X</td><td>0</td><td>X</td><td>1</td><td>X</td></tr>
+          <tr><td>0001</td><td>0010</td><td>0</td><td>X</td><td>0</td><td>X</td><td>1</td><td>X</td><td>X</td><td>1</td></tr>
+          <tr><td>0010</td><td>0011</td><td>0</td><td>X</td><td>0</td><td>X</td><td>X</td><td>0</td><td>1</td><td>X</td></tr>
+          <tr><td>0011</td><td>0100</td><td>0</td><td>X</td><td>1</td><td>X</td><td>X</td><td>1</td><td>X</td><td>1</td></tr>
+          <tr><td>0100</td><td>0101</td><td>0</td><td>X</td><td>X</td><td>0</td><td>0</td><td>X</td><td>1</td><td>X</td></tr>
+          <tr><td>0101</td><td>0110</td><td>0</td><td>X</td><td>X</td><td>0</td><td>1</td><td>X</td><td>X</td><td>1</td></tr>
+          <tr><td>0110</td><td>0111</td><td>0</td><td>X</td><td>X</td><td>0</td><td>X</td><td>0</td><td>1</td><td>X</td></tr>
+          <tr><td>0111</td><td>1000</td><td>1</td><td>X</td><td>X</td><td>1</td><td>X</td><td>1</td><td>X</td><td>1</td></tr>
+          <tr><td>1000</td><td>1001</td><td>X</td><td>0</td><td>0</td><td>X</td><td>0</td><td>X</td><td>1</td><td>X</td></tr>
+          <tr><td>1001</td><td>0000</td><td>X</td><td>1</td><td>0</td><td>X</td><td>0</td><td>X</td><td>X</td><td>1</td></tr>
+        </table>
+      </div>
+      <figcaption>State table and JK excitation. States 1010 to 1111 are don't cares.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer — J/K equations:</b> JA = BCD · KA = D · JB = CD · KB = CD · JC = A'D · KC = D · JD = D' · KD = D.</div>
+    <figure>
+      <svg viewBox="0 0 720 170">
+        <text x="10" y="30" class="t9">JA=BCD, KA=D</text><text x="190" y="30" class="t9">JB=CD, KB=CD</text><text x="370" y="30" class="t9">JC=A'D, KC=D</text><text x="550" y="30" class="t9">JD=D', KD=D</text>
+        <rect x="20" y="45" width="110" height="70" rx="5" class="box"/><text x="75" y="75" class="tc">JK FF</text><text x="75" y="91" class="tc">A (Q3)</text>
+        <rect x="200" y="45" width="110" height="70" rx="5" class="box"/><text x="255" y="75" class="tc">JK FF</text><text x="255" y="91" class="tc">B (Q2)</text>
+        <rect x="380" y="45" width="110" height="70" rx="5" class="box"/><text x="435" y="75" class="tc">JK FF</text><text x="435" y="91" class="tc">C (Q1)</text>
+        <rect x="560" y="45" width="110" height="70" rx="5" class="box"/><text x="615" y="75" class="tc">JK FF</text><text x="615" y="91" class="tc">D (Q0)</text>
+        <line x1="20" y1="145" x2="670" y2="145" class="w"/>
+        <path d="M75,145 V115" class="w" marker-end="url(#arr)"/><path d="M255,145 V115" class="w" marker-end="url(#arr)"/><path d="M435,145 V115" class="w" marker-end="url(#arr)"/><path d="M615,145 V115" class="w" marker-end="url(#arr)"/>
+        <text x="20" y="162" class="t10">CLK (same clock to all)</text>
+      </svg>
+      <figcaption>Four JK flip-flops with a common clock. Connect J and K as the equations say.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>N11. Design a 4-bit asynchronous (ripple) up-counter using JK flip-flops.</span><span class="mk">4M · Bank</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> Set J = K = 1 for all four flip-flops. Then each flip-flop toggles on every clock.</p>
+      <p><b>Step 2:</b> Give the external clock to FF0 only.</p>
+      <p><b>Step 3:</b> Connect Q0 to the clock of FF1, Q1 to FF2, Q2 to FF3.</p>
+      <p><b>Step 4:</b> It counts 0000, 0001, 0010, … 1111, then back to 0000.</p>
+      <p><b>Step 5:</b> Each flip-flop divides the clock frequency by 2.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 500 150">
+        <text x="250" y="20" class="tc t10">J = K = 1 for all FFs</text>
+        <rect x="50" y="35" width="64" height="54" rx="4" class="box"/><text x="82" y="66" class="tc">FF0</text>
+        <rect x="150" y="35" width="64" height="54" rx="4" class="box"/><text x="182" y="66" class="tc">FF1</text>
+        <rect x="250" y="35" width="64" height="54" rx="4" class="box"/><text x="282" y="66" class="tc">FF2</text>
+        <rect x="350" y="35" width="64" height="54" rx="4" class="box"/><text x="382" y="66" class="tc">FF3</text>
+        <text x="8" y="124" class="t10">CLK</text>
+        <path d="M40,120 H82 V89" class="w" marker-end="url(#arr)"/>
+        <path d="M114,55 H130 V120 H182 V89" class="w" marker-end="url(#arr)"/>
+        <path d="M214,55 H230 V120 H282 V89" class="w" marker-end="url(#arr)"/>
+        <path d="M314,55 H330 V120 H382 V89" class="w" marker-end="url(#arr)"/>
+        <line x1="414" y1="55" x2="455" y2="55" class="w" marker-end="url(#arr)"/><text x="460" y="59">Q3</text>
+        <text x="118" y="48" class="t10">Q0</text><text x="218" y="48" class="t10">Q1</text><text x="318" y="48" class="t10">Q2</text>
+      </svg>
+      <figcaption>4-bit ripple up-counter. Q of each FF clocks the next FF.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> J = K = 1 for all FFs. Clock → FF0. Q0 → FF1, Q1 → FF2, Q2 → FF3. It counts 0000 to 1111.</div>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>N12. Design a 4-bit ring counter using D flip-flops.</span><span class="mk">4M · Bank</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> Connect four D flip-flops in a loop: Q0 → D1, Q1 → D2, Q2 → D3, Q3 → D0.</p>
+      <p><b>Step 2:</b> Reset the counter to <b>1000</b>.</p>
+      <p><b>Step 3:</b> The 1 moves around: 1000 → 0100 → 0010 → 0001 → 1000.</p>
+      <p><b>Step 4:</b> Four flip-flops give four states. Only one output is 1 at a time.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 420 150">
+        <rect x="40" y="35" width="60" height="45" rx="4" class="box"/><text x="70" y="62" class="tc">D0</text>
+        <rect x="130" y="35" width="60" height="45" rx="4" class="box"/><text x="160" y="62" class="tc">D1</text>
+        <rect x="220" y="35" width="60" height="45" rx="4" class="box"/><text x="250" y="62" class="tc">D2</text>
+        <rect x="310" y="35" width="60" height="45" rx="4" class="box"/><text x="340" y="62" class="tc">D3</text>
+        <line x1="100" y1="57" x2="130" y2="57" class="w" marker-end="url(#arr)"/>
+        <line x1="190" y1="57" x2="220" y2="57" class="w" marker-end="url(#arr)"/>
+        <line x1="280" y1="57" x2="310" y2="57" class="w" marker-end="url(#arr)"/>
+        <path d="M370,57 H395 V115 H25 V57 H40" class="w" marker-end="url(#arr)"/>
+        <text x="210" y="132" class="tc t10">Q3 → D0 (feedback)</text>
+        <text x="210" y="20" class="tc t10">Reset = 1000</text>
+      </svg>
+      <figcaption>4-bit ring counter. The single 1 goes round and round.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> Connect Q0→D1, Q1→D2, Q2→D3, Q3→D0. Reset to 1000. Sequence: 1000, 0100, 0010, 0001.</div>
+  </div>
+
+  <!-- ================= UNIT V ================= -->
+  <div class="unit">Unit V — Memory and programmable logic</div>
+
+  <div class="card">
+    <h3 class="q"><span>N13. Implement F1(A,B,C)=Σ(0,1,2,4) and F2=Σ(0,5,6,7) using a PLA.</span><span class="mk">4M · Jan 2025</span></h3>
+    <div class="steps">
+      <p><b>Step 1 — minimize:</b></p>
+      <p>F1 = <b>A'B' + A'C' + B'C'</b></p>
+      <p>F2 = <b>AC + AB + A'B'C'</b></p>
+      <p><b>Step 2:</b> List the product terms: T1=A'B', T2=A'C', T3=B'C', T4=AC, T5=AB, T6=A'B'C'.</p>
+      <p><b>Step 3:</b> In the AND column, mark the inputs in each term. In the OR column, mark the outputs that use the term.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table>
+          <tr><th>Term</th><th>A</th><th>B</th><th>C</th><th>F1</th><th>F2</th></tr>
+          <tr><td>T1 = A'B'</td><td>0</td><td>0</td><td>–</td><td>×</td><td></td></tr>
+          <tr><td>T2 = A'C'</td><td>0</td><td>–</td><td>0</td><td>×</td><td></td></tr>
+          <tr><td>T3 = B'C'</td><td>–</td><td>0</td><td>0</td><td>×</td><td></td></tr>
+          <tr><td>T4 = AC</td><td>1</td><td>–</td><td>1</td><td></td><td>×</td></tr>
+          <tr><td>T5 = AB</td><td>1</td><td>1</td><td>–</td><td></td><td>×</td></tr>
+          <tr><td>T6 = A'B'C'</td><td>0</td><td>0</td><td>0</td><td></td><td>×</td></tr>
+        </table>
+      </div>
+      <figcaption>PLA programming table. × means the connection is made.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 560 120">
+        <text x="8" y="50" class="t10">A</text><text x="8" y="70" class="t10">B</text><text x="8" y="90" class="t10">C</text>
+        <line x1="24" y1="46" x2="80" y2="46" class="w" marker-end="url(#arr)"/>
+        <line x1="24" y1="66" x2="80" y2="66" class="w" marker-end="url(#arr)"/>
+        <line x1="24" y1="86" x2="80" y2="86" class="w" marker-end="url(#arr)"/>
+        <rect x="80" y="30" width="120" height="80" rx="5" class="box"/><text x="140" y="66" class="tc">AND array</text><text x="140" y="82" class="tc t10">(programmable)</text>
+        <line x1="200" y1="70" x2="230" y2="70" class="w" marker-end="url(#arr)"/>
+        <rect x="230" y="30" width="120" height="80" rx="5" class="box"/><text x="290" y="66" class="tc">OR array</text><text x="290" y="82" class="tc t10">(programmable)</text>
+        <line x1="350" y1="55" x2="420" y2="55" class="w" marker-end="url(#arr)"/><text x="428" y="59" class="t10">F1</text>
+        <line x1="350" y1="85" x2="420" y2="85" class="w" marker-end="url(#arr)"/><text x="428" y="89" class="t10">F2</text>
+      </svg>
+      <figcaption>PLA block diagram: inputs → AND array → OR array → outputs.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> Use the six product terms and the table above. F1 uses T1, T2, T3. F2 uses T4, T5, T6.</div>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>N14. Write the PAL programming table for A(x,y,z)=Σ(0,2,3,7), B=Σ(1,3,4,6), C=Σ(1,4).</span><span class="mk">4M · Bank</span></h3>
+    <div class="steps">
+      <p><b>Step 1 — minimize:</b></p>
+      <p>A = <b>x'y' + yz</b></p>
+      <p>B = <b>x'z + xz'</b></p>
+      <p>C = <b>x'y'z + xy'z'</b></p>
+      <p><b>Step 2:</b> Make one product term for each part. Mark the inputs in the AND column and the output in the OR column.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table>
+          <tr><th>Term</th><th>x</th><th>y</th><th>z</th><th>A</th><th>B</th><th>C</th></tr>
+          <tr><td>T1 = x'y'</td><td>0</td><td>0</td><td>–</td><td>×</td><td></td><td></td></tr>
+          <tr><td>T2 = yz</td><td>–</td><td>1</td><td>1</td><td>×</td><td></td><td></td></tr>
+          <tr><td>T3 = x'z</td><td>0</td><td>–</td><td>1</td><td></td><td>×</td><td></td></tr>
+          <tr><td>T4 = xz'</td><td>1</td><td>–</td><td>0</td><td></td><td>×</td><td></td></tr>
+          <tr><td>T5 = x'y'z</td><td>0</td><td>0</td><td>1</td><td></td><td></td><td>×</td></tr>
+          <tr><td>T6 = xy'z'</td><td>1</td><td>0</td><td>0</td><td></td><td></td><td>×</td></tr>
+        </table>
+      </div>
+      <figcaption>PAL table. The AND array is programmable; the OR links are fixed by the PAL.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer:</b> A uses T1, T2. B uses T3, T4. C uses T5, T6.</div>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>N15. Generate the 7-bit Hamming code for data 1011 using even parity.</span><span class="mk">4M · Bank</span></h3>
+    <div class="steps">
+      <p><b>Step 1:</b> Put parity bits at positions 1, 2, 4. Put data bits at 3, 5, 6, 7.</p>
+      <p><b>Step 2:</b> Data: D1=1, D2=0, D3=1, D4=1.</p>
+      <p><b>P1</b> covers 1,3,5,7: XOR of D1, D2, D4 = 1⊕0⊕1 = <b>0</b>.</p>
+      <p><b>P2</b> covers 2,3,6,7: XOR of D1, D3, D4 = 1⊕1⊕1 = <b>1</b>.</p>
+      <p><b>P4</b> covers 4,5,6,7: XOR of D2, D3, D4 = 0⊕1⊕1 = <b>0</b>.</p>
+      <p><b>Step 3:</b> Write the bits in order: P1 P2 D1 P4 D2 D3 D4.</p>
+    </div>
+    <figure>
+      <div class="tbl">
+        <table>
+          <tr><th>Position</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+          <tr><td>Bit</td><td>P1</td><td>P2</td><td>D1</td><td>P4</td><td>D2</td><td>D3</td><td>D4</td></tr>
+          <tr><td>Value</td><td><b>0</b></td><td><b>1</b></td><td>1</td><td><b>0</b></td><td>0</td><td>1</td><td>1</td></tr>
+        </table>
+      </div>
+      <figcaption>Hamming code = 0 1 1 0 0 1 1.</figcaption>
+    </figure>
+    <div class="ans"><b>Answer: 0110011.</b> Check: each parity group has an even number of 1s.</div>
+  </div>
+
+  <div class="card">
+    <h3 class="q"><span>How to write any numerical in the exam</span><span class="mk">method</span></h3>
+    <div class="steps">
+      <p><b>1.</b> Write the formula or rule.</p>
+      <p><b>2.</b> Show every step. Do not jump.</p>
+      <p><b>3.</b> Draw the table or diagram.</p>
+      <p><b>4.</b> Box the final answer with its unit/base.</p>
+      <p><b>5.</b> If time, check the answer by reversing the step.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('themeBtn');
+  var current=localStorage.getItem('stld-theme') || 'dark';
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    btn.textContent = t==='dark' ? '☀ Light mode' : '🌙 Dark mode';
+    btn.setAttribute('aria-label', t==='dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  apply(current);
+  btn.addEventListener('click',function(){
+    current = current==='dark' ? 'light' : 'dark';
+    localStorage.setItem('stld-theme', current);
+    apply(current);
+  });
+})();
+</script>
+</body>
+</html>
+

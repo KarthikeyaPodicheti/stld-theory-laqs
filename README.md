@@ -6,6 +6,8 @@ Hosted with **GitHub Pages**.
 
 **Top 17 theory questions:** [top-theory.html](top-theory.html)
 
+**Top 15 numericals:** [numericals.html](numericals.html)
+
 Exam-ready theory long-answer questions for **Switching Theory and Logic Design (1ES301EC)**, Semester III, Methodist College of Engineering & Technology (Osmania University, M21).
 
 ![Preview](preview.png)
