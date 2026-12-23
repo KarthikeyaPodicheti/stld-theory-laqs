@@ -1,0 +1,30 @@
+# STLD (1ES301EC) — Theory LAQs with Diagrams
+
+**Live site: [https://karthikeyapodicheti.github.io/stld-theory-laqs/](https://karthikeyapodicheti.github.io/stld-theory-laqs/)**
+
+Exam-ready theory long-answer questions for **Switching Theory and Logic Design (1ES301EC)**, Semester III, Methodist College of Engineering & Technology (Osmania University, M21).
+
+![Preview](preview.png)
+
+## What's inside
+
+- 28 theory LAQs with short, simple-English answers
+- Labelled diagrams for every question: gate symbols, K-map, NAND/NOR realizations, adders, flip-flops, master-slave JK, shift registers, counters, ROM/PAL/PLA, Hamming code, CPLD/FPGA
+- Priority revision order at the end
+
+## Exam pattern
+
+- **Part A:** 10 × 2M, all compulsory
+- **Part B:** answer any 5 of 8 × 8M (split 4+4)
+
+## How to use
+
+Open the live site and read one card at a time. Each card has the question, the answer points, and a diagram to copy in the exam.
+
+## Source
+
+Based on the MCET M21 syllabus, the Jan 2025 question paper and the college question bank.
+
+## Local preview
+
+Open `index.html` in a browser.
