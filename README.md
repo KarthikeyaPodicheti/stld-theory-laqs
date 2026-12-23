@@ -2,6 +2,8 @@
 
 **Live site: [https://karthikeyapodicheti.github.io/stld-theory-laqs/](https://karthikeyapodicheti.github.io/stld-theory-laqs/)**
 
+Hosted with **GitHub Pages**.
+
 Exam-ready theory long-answer questions for **Switching Theory and Logic Design (1ES301EC)**, Semester III, Methodist College of Engineering & Technology (Osmania University, M21).
 
 ![Preview](preview.png)
