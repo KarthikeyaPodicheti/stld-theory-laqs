@@ -12,6 +12,7 @@ Exam-ready theory long-answer questions for **Switching Theory and Logic Design 
 
 - 28 theory LAQs with short, simple-English answers
 - Labelled diagrams for every question: gate symbols, K-map, NAND/NOR realizations, adders, flip-flops, master-slave JK, shift registers, counters, ROM/PAL/PLA, Hamming code, CPLD/FPGA
+- Black mode by default, with a light-mode toggle
 - Priority revision order at the end
 
 ## Exam pattern

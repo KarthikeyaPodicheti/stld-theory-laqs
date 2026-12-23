@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <style>
 :root{
@@ -7,7 +7,7 @@
   --primary:#84cc16; --chart-1:#84cc16; --chart-2:#3b82f6; --chart-3:#f59e0b; --chart-4:#a855f7; --chart-5:#ef4444;
   --surface-selected:#eef6ff; --font-sans:"Segoe UI",Arial,sans-serif; --font-mono:Consolas,monospace; --font-size:15px; --radius:10px;
 }
-body{background:#fff;}
+body{background:var(--background);}
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,7 +65,18 @@ body{background:#fff;}
     ul { font-size: 12.5px; }
   }
 </style>
-<style>body{max-width:980px;margin:0 auto;padding:18px 16px;background:#fff;}</style>
+<style>
+body{max-width:980px;margin:0 auto;padding:18px 16px;background:var(--background);}
+html[data-theme="dark"]{
+  --foreground:#ededed; --muted-foreground:#a3a3a3; --background:#0a0a0a; --card:#141414; --muted:#1f1f1f; --border:#333333;
+  --primary:#a3e635; --chart-1:#a3e635; --chart-2:#60a5fa; --chart-3:#fbbf24; --chart-4:#c084fc; --chart-5:#f87171;
+  --surface-selected:#1e293b;
+}
+html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:var(--foreground);}
+.theme-toggle{display:flex;justify-content:flex-end;margin-top:2px;}
+.theme-toggle button{font:inherit;font-size:12px;font-weight:600;color:var(--foreground);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px;cursor:pointer;}
+.theme-toggle button:hover{border-color:var(--primary);}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -128,6 +139,7 @@ body{background:#fff;}
     <h2>STLD (1ES301EC) — Theory LAQs with diagrams</h2>
     <div class="muted">Exam: Thu 24 Dec 2026, 2–5 pm · Part B = 5 of 8 × 8M (4+4) · Part A = 10 × 2M</div>
     <div class="flow"><span>Definition</span><i>→</i><span>Numbered points</span><i>→</i><span>Labelled diagram</span><i>→</i><span>Conclusion</span></div>
+    <div class="theme-toggle"><button id="themeBtn" type="button">☀ Light mode</button></div>
   </div>
 
   <!-- ================= UNIT I ================= -->
@@ -1372,6 +1384,24 @@ end</pre>
     </ul>
   </div>
 </div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('themeBtn');
+  var current=localStorage.getItem('stld-theme') || 'dark';
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    btn.textContent = t==='dark' ? '☀ Light mode' : '🌙 Dark mode';
+    btn.setAttribute('aria-label', t==='dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  apply(current);
+  btn.addEventListener('click',function(){
+    current = current==='dark' ? 'light' : 'dark';
+    localStorage.setItem('stld-theme', current);
+    apply(current);
+  });
+})();
+</script>
 </body>
 </html>
 
