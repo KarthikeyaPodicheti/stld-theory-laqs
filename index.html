@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
@@ -25,7 +25,7 @@
   .theme-toggle{display:flex;justify-content:flex-end;margin-top:2px;}
   .theme-toggle button{font:inherit;font-size:12px;font-weight:600;color:var(--foreground);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px;cursor:pointer;}
   .theme-toggle button:hover{border-color:var(--primary);}
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .tile { display: grid; gap: 8px; align-content: start; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 16px 14px; text-decoration: none; color: var(--foreground); min-width: 0; transition: border-color .15s ease, transform .15s ease; }
   .tile:hover { border-color: var(--primary); transform: translateY(-2px); }
   .tag { justify-self: start; font-size: 10.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; color: var(--primary); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; }
@@ -35,9 +35,13 @@
   .tile.t1 { border-top: 3px solid var(--chart-1); }
   .tile.t2 { border-top: 3px solid var(--chart-2); }
   .tile.t3 { border-top: 3px solid var(--chart-4); }
+  .tile.t4 { border-top: 3px solid var(--chart-3); }
   .order { background: var(--muted); border-radius: var(--radius); padding: 10px 12px; font-size: 12.5px; color: var(--muted-foreground); }
   .order b { color: var(--foreground); }
   .foot { font-size: 11.5px; color: var(--muted-foreground); text-align: center; }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+  }
   @media (max-width: 460px) {
     body { padding: 16px 12px; }
     .head h1 { font-size: 1.25em; }
@@ -74,9 +78,16 @@
       <p>The full theory bank with diagrams. Use this if you have extra time.</p>
       <span class="go">Open full page →</span>
     </a>
+
+    <a class="tile t4" href="part-a.html">
+      <span class="tag">Quick marks</span>
+      <h2>Top 25 Part A questions</h2>
+      <p>5 short questions per unit. Direct 2-mark answers for the compulsory section.</p>
+      <span class="go">Open Part A →</span>
+    </a>
   </div>
 
-  <div class="order"><b>Suggested order:</b> Top 17 theory → Top 15 numericals → All 28 theory for backup. Write each answer once from memory before the exam.</div>
+  <div class="order"><b>Suggested order:</b> Top 25 Part A → Top 17 theory → Top 15 numericals → All 28 theory for backup. Write each answer once from memory before the exam.</div>
 
   <div class="foot">STLD · Methodist College of Engineering &amp; Technology · M21</div>
 </div>
@@ -100,3 +111,5 @@
 </script>
 </body>
 </html>
+
+

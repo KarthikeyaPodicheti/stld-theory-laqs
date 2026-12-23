@@ -6,6 +6,8 @@ Hosted with **GitHub Pages**.
 
 **Home:** [index.html](index.html)
 
+**Top 25 Part A questions:** [part-a.html](part-a.html)
+
 **Top 17 theory questions:** [top-theory.html](top-theory.html)
 
 **Top 15 numericals:** [numericals.html](numericals.html)

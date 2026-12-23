@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STLD — Top 25 Part A Questions</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: transparent; color: var(--foreground); font-family: var(--font-sans); font-size: var(--font-size); line-height: 1.5; }
+  :root{
+    --foreground:#1c1c1c; --muted-foreground:#666; --background:#fff; --card:#fff; --muted:#f2f2f2; --border:#d4d4d4;
+    --primary:#84cc16; --chart-1:#84cc16; --chart-2:#3b82f6; --chart-3:#f59e0b; --chart-4:#a855f7; --chart-5:#ef4444;
+    --font-sans:"Segoe UI",Arial,sans-serif; --font-mono:Consolas,monospace; --font-size:15px; --radius:10px;
+  }
+  html[data-theme="dark"]{
+    --foreground:#ededed; --muted-foreground:#a3a3a3; --background:#0a0a0a; --card:#141414; --muted:#1f1f1f; --border:#333333;
+    --primary:#a3e635; --chart-1:#a3e635; --chart-2:#60a5fa; --chart-3:#fbbf24; --chart-4:#c084fc; --chart-5:#f87171;
+  }
+  html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:var(--foreground);}
+  body{max-width:980px;margin:0 auto;padding:18px 16px;background:var(--background);}
+  .wrap { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+  .head { display: grid; gap: 4px; }
+  .head h2 { margin: 0; font-size: 1.15em; font-weight: 650; }
+  .muted { color: var(--muted-foreground); font-size: 12px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+  .flow span { background: var(--muted); border-radius: var(--radius); padding: 3px 8px; }
+  .flow i { color: var(--muted-foreground); font-style: normal; }
+  .unit { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; color: var(--muted-foreground); }
+  .unit::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+  .q { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin: 0; font-size: 14px; font-weight: 650; }
+  .mk { font-size: 11px; font-weight: 500; white-space: nowrap; color: var(--muted-foreground); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; }
+  ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; font-size: 13.5px; }
+  li { min-width: 0; }
+  b { font-weight: 650; }
+  .theme-toggle{display:flex;justify-content:flex-end;margin-top:2px;}
+  .theme-toggle button{font:inherit;font-size:12px;font-weight:600;color:var(--foreground);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px;cursor:pointer;}
+  .theme-toggle button:hover{border-color:var(--primary);}
+  a { color: var(--primary); }
+  @media (max-width: 460px) {
+    .card { padding: 10px 11px; }
+    .q { flex-direction: column; gap: 2px; }
+    ul { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h2>STLD (1ES301EC) — Top 25 Part A Questions</h2>
+    <div class="muted">Exam: Thu 24 Dec 2026, 2–5 pm · 5 per unit · 2-mark answers</div>
+    <div class="muted">Write: direct answer → 2 or 3 points → example if needed.</div>
+    <div class="flow"><span>Answer</span><i>→</i><span>2–3 points</span><i>→</i><span>Example</span></div>
+    <div class="muted"><a href="index.html">← Home</a> · <a href="top-theory.html">Top 17 theory →</a> · <a href="numericals.html">Top 15 numericals →</a> · <a href="full.html">Full 28 →</a></div>
+    <div class="theme-toggle"><button id="themeBtn" type="button">☀ Light mode</button></div>
+  </div>
+  <div class="unit">Unit I — Number systems, codes, Boolean algebra</div>
+  <div class="card">
+    <h3 class="q"><span>Q1. What is the main advantage of BCD over pure binary?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>BCD writes each decimal digit in 4 bits.</li>
+      <li>It is easy to change BCD to decimal and decimal to BCD.</li>
+      <li>It is used in calculators and 7-segment displays.</li>
+      <li>Pure binary needs a conversion step for each decimal digit.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q2. Demonstrate De Morgan's first theorem using a truth table.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>Theorem: <b>(x + y)' = x' · y'</b>.</li>
+      <li>Make a truth table with columns x, y, x+y, (x+y)', x', y', x'·y'.</li>
+      <li>The last two columns are the same for all four rows.</li>
+      <li>So (x + y)' = x' · y'.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q3. Prove x + x'y = x + y using Boolean laws.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>x + x'y = (x + x')(x + y) &nbsp; [distributive law]</li>
+      <li>= 1 · (x + y) &nbsp; [x + x' = 1]</li>
+      <li>= <b>x + y</b>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q4. What is a self-complementing code? Give an example.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>A code is <b>self-complementing</b> if the 9's complement of a digit is got by complementing all its bits.</li>
+      <li>Example: <b>Excess-3</b>. 3 = 0110. Its 9's complement is 6 = 1001, which is the bit complement.</li>
+      <li>2421 and 5211 are also self-complementing.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q5. Define minterm and maxterm.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>Minterm:</b> an AND term with every variable once. Normal variable = 1, barred variable = 0. Written mᵢ.</li>
+      <li><b>Maxterm:</b> an OR term with every variable once. Normal variable = 0, barred variable = 1. Written Mᵢ.</li>
+      <li>Same number: <b>mᵢ' = Mᵢ</b>.</li>
+    </ul>
+  </div>
+  <div class="unit">Unit II — Gate-level minimization</div>
+  <div class="card">
+    <h3 class="q"><span>Q6. What is a K-map? Give one advantage and one disadvantage.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>A <b>K-map</b> is a picture used to simplify Boolean expressions.</li>
+      <li>It groups adjacent cells that differ in only one variable.</li>
+      <li><b>Advantage:</b> fast and gives minimum gates up to 4 variables.</li>
+      <li><b>Disadvantage:</b> hard for 5 or more variables.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q7. What are universal gates?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>A <b>universal gate</b> can make AND, OR and NOT by itself.</li>
+      <li><b>NAND and NOR</b> are universal gates.</li>
+      <li>Example: join both inputs of a NAND to make NOT.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q8. What is a pair, quad and octet? How many variables does each remove?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>Pair</b> = 2 adjacent 1s → removes 1 variable.</li>
+      <li><b>Quad</b> = 4 adjacent 1s → removes 2 variables.</li>
+      <li><b>Octet</b> = 8 adjacent 1s → removes 3 variables.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q9. What is a prime implicant and an essential prime implicant?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>Prime implicant:</b> the largest possible group of 1s.</li>
+      <li><b>Essential PI:</b> a PI that covers at least one 1 not covered by any other PI.</li>
+      <li>An essential PI must be included in the final expression.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q10. What is a don't-care condition?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>A <b>don't-care</b> is an input combination whose output can be 0 or 1.</li>
+      <li>It is written as <b>d</b> or <b>X</b>.</li>
+      <li>Use it as 1 only if it makes a bigger group; otherwise use it as 0.</li>
+    </ul>
+  </div>
+  <div class="unit">Unit III — Combinational logic</div>
+  <div class="card">
+    <h3 class="q"><span>Q11. What is a comparator?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>A <b>comparator</b> compares two binary numbers.</li>
+      <li>It gives three outputs: <b>A &gt; B, A = B, A &lt; B</b>.</li>
+      <li>It is used in the ALU and in control decisions.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q12. What is a decoder? List two applications.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>A <b>decoder</b> turns n input bits into <b>2ⁿ output lines</b>.</li>
+      <li>Only one output is ON for each input.</li>
+      <li>Applications: memory address selection, 7-segment display, demultiplexing.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q13. What is a multiplexer? List two applications.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>A <b>MUX</b> selects one of 2ⁿ inputs and sends it to one output.</li>
+      <li>Select lines choose the input.</li>
+      <li>Applications: data routing, parallel-to-serial conversion, logic function implementation.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q14. What is a combinational circuit?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>Its output depends only on the <b>present inputs</b>.</li>
+      <li>It has <b>no memory, no feedback and no clock</b>.</li>
+      <li>Examples: adder, subtractor, decoder, MUX.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q15. What is an encoder?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>An <b>encoder</b> is the reverse of a decoder.</li>
+      <li>It turns <b>2ⁿ input lines into n output bits</b>.</li>
+      <li>Only one input should be ON at a time. Example: 8-to-3 encoder.</li>
+    </ul>
+  </div>
+  <div class="unit">Unit IV — Sequential logic</div>
+  <div class="card">
+    <h3 class="q"><span>Q16. What is the operation of a D flip-flop?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>A D flip-flop has one data input <b>D</b>.</li>
+      <li>At the clock edge, the output becomes equal to D: <b>Q⁺ = D</b>.</li>
+      <li>It has no invalid state.</li>
+      <li>It is used in registers and shift registers.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q17. Differentiate synchronous and asynchronous sequential circuits.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>Synchronous:</b> one common clock; all flip-flops change together; faster and easier to design.</li>
+      <li><b>Asynchronous:</b> no common clock; state changes when an input changes; can have races.</li>
+      <li>Synchronous is preferred for large circuits.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q18. What is a flip-flop?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li>A <b>flip-flop</b> is a memory element that stores one bit.</li>
+      <li>It changes only at the <b>clock edge</b>.</li>
+      <li>It is used in registers, counters and sequential circuits.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q19. Distinguish edge triggering and level triggering.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>Level triggering:</b> the circuit responds while the clock level is active. Many changes are possible.</li>
+      <li><b>Edge triggering:</b> the circuit responds only at the rising or falling edge. One change per clock.</li>
+      <li>Edge triggering is safer.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q20. What is a state table and a state diagram?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>State table:</b> lists present state, input, next state and output.</li>
+      <li><b>State diagram:</b> circles are states; arrows are transitions labelled input/output.</li>
+      <li>Both describe a sequential circuit.</li>
+    </ul>
+  </div>
+  <div class="unit">Unit V — Memory and programmable logic</div>
+  <div class="card">
+    <h3 class="q"><span>Q21. Differentiate PROM and PAL.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>PROM:</b> AND array is fixed; OR array is programmable.</li>
+      <li><b>PAL:</b> AND array is programmable; OR array is fixed.</li>
+      <li>PROM makes all minterms. PAL is cheaper and faster for logic.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q22. Define cache memory.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>Cache</b> is a small, fast memory kept between the CPU and main memory.</li>
+      <li>It stores often-used data and instructions.</li>
+      <li>It reduces the average memory access time.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q23. What is a ROM? Name its types.</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>ROM</b> = Read Only Memory. It is non-volatile: it keeps data when power is off.</li>
+      <li>Types: <b>mask ROM, PROM, EPROM, EEPROM</b>.</li>
+      <li>It is used for firmware and lookup tables.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q24. What is a PLA?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>PLA</b> = Programmable Logic Array.</li>
+      <li>Both the <b>AND array and the OR array</b> are programmable.</li>
+      <li>It implements SOP functions and can share product terms.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 class="q"><span>Q25. What is a Hamming code?</span><span class="mk">2M</span></h3>
+    <ul>
+      <li><b>Hamming code</b> is an error-correcting code.</li>
+      <li>It adds parity bits to the data.</li>
+      <li>It corrects one-bit errors and detects two-bit errors.</li>
+      <li>Number of parity bits: <b>2ʳ ≥ m + r + 1</b>.</li>
+    </ul>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var btn=document.getElementById('themeBtn');
+  var current=localStorage.getItem('stld-theme') || 'dark';
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    btn.textContent = t==='dark' ? '☀ Light mode' : '🌙 Dark mode';
+    btn.setAttribute('aria-label', t==='dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  apply(current);
+  btn.addEventListener('click',function(){
+    current = current==='dark' ? 'light' : 'dark';
+    localStorage.setItem('stld-theme', current);
+    apply(current);
+  });
+})();
+</script>
+</body>
+</html>
