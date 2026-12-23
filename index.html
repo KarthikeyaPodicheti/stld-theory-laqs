@@ -148,14 +148,14 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q1. Explain the methods of representing negative numbers in binary.</span><span class="mk">4M</span></h3>
     <ul>
-      <li>Negative binary numbers are represented in <b>three methods</b>: signed-magnitude, 1's complement and 2's complement.</li>
-      <li><b>Signed-magnitude:</b> first bit is the sign bit (0 = positive, 1 = negative). Remaining bits give the magnitude.</li>
-      <li><b>1's complement:</b> invert all bits of the positive number.</li>
-      <li><b>2's complement:</b> take 1's complement and add 1.</li>
-      <li><b>Zero:</b> signed-magnitude and 1's complement have two zeros (+0 and −0). 2's complement has only one zero.</li>
-      <li><b>2's complement is preferred:</b> one zero, same adder for add and subtract, no end-around carry.</li>
-      <li>Subtraction A − B = A + (2's complement of B).</li>
-    </ul>
+<li>We can write negative binary numbers in <b>three ways</b>: sign-magnitude, 1's complement and 2's complement.</li>
+<li><b>Sign-magnitude:</b> the first bit is the sign. 0 means plus, 1 means minus. The other bits are the number.</li>
+<li><b>1's complement:</b> write the positive number. Change every 0 to 1 and every 1 to 0.</li>
+<li><b>2's complement:</b> do 1's complement, then add 1.</li>
+<li>Example: +13 = 01101. −13 = 11101 (sign-magnitude), 10010 (1's complement), 10011 (2's complement).</li>
+<li>2's complement is best: it has one zero, and one adder does plus and minus.</li>
+<li><b>Diagram:</b> draw the 5-bit table.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 520 195">
         <text x="8" y="48">+13</text>
@@ -188,16 +188,18 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q2. Discuss different types of binary codes.</span><span class="mk">4M · Jan 2025 Q7a</span></h3>
     <ul>
-      <li>A <b>binary code</b> is a group of bits used to represent decimal digits, letters or symbols.</li>
-      <li><b>Weighted codes:</b> bits have fixed weight (8421 BCD, 2421). <b>Non-weighted:</b> no fixed weight (Excess-3, Gray).</li>
-      <li><b>Alphanumeric codes:</b> ASCII (7-bit), EBCDIC (8-bit), Unicode (16-bit).</li>
-      <li><b>BCD (8421):</b> each digit 0–9 in 4 bits. 1010–1111 are invalid. Easy to convert to decimal.</li>
-      <li><b>2421:</b> weights 2,4,2,1. <b>Self-complementing</b>.</li>
-      <li><b>Excess-3:</b> BCD + 3. <b>Self-complementing</b>. Used in decimal arithmetic.</li>
-      <li><b>Gray code:</b> two successive codes differ in <b>one bit</b>. Used in K-maps and position encoders.</li>
-      <li><b>Self-complementing code:</b> 9's complement of a digit = complement of all bits of its code.</li>
-      <li><b>Error codes:</b> parity detects errors; Hamming code corrects errors.</li>
-    </ul>
+<li>A <b>binary code</b> uses bits to write numbers, letters or symbols.</li>
+<li><b>Weighted code:</b> each bit has a fixed value. Example: BCD 8421.</li>
+<li><b>Non-weighted code:</b> bits have no fixed value. Example: Excess-3 and Gray.</li>
+<li><b>BCD:</b> each digit 0–9 is written in 4 bits. 1010–1111 are not allowed.</li>
+<li><b>Excess-3:</b> BCD plus 3. It is <b>self-complementing</b>.</li>
+<li><b>2421:</b> weights 2, 4, 2, 1. It is <b>self-complementing</b>.</li>
+<li><b>Gray code:</b> two side-by-side codes differ in only one bit.</li>
+<li><b>Self-complementing:</b> flip all bits to get the 9's complement.</li>
+<li><b>ASCII</b> is a 7-bit code for letters. <b>Unicode</b> is a 16-bit code.</li>
+<li><b>Parity</b> finds errors. <b>Hamming code</b> finds and fixes errors.</li>
+<li><b>Diagram:</b> draw the 0–9 table.</li>
+</ul>
     <figure>
       <div class="tbl">
         <div class="tbl"><table>
@@ -221,16 +223,19 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q3. State and prove Boolean laws and De Morgan's theorems.</span><span class="mk">4M</span></h3>
     <ul>
-      <li><b>Boolean algebra</b> has three operators: OR (+), AND (·), NOT (').</li>
-      <li><b>Identity:</b> x + 0 = x; x · 1 = x. <b>Idempotent:</b> x + x = x; x · x = x.</li>
-      <li><b>Complement:</b> x + x' = 1; x · x' = 0. <b>Involution:</b> (x')' = x.</li>
-      <li><b>Commutative:</b> x + y = y + x; x · y = y · x. <b>Associative:</b> x + (y + z) = (x + y) + z.</li>
-      <li><b>Distributive:</b> x(y + z) = xy + xz; x + yz = (x + y)(x + z).</li>
-      <li><b>Absorption:</b> x + xy = x; x(x + y) = x. <b>Simplification:</b> x + x'y = x + y.</li>
-      <li><b>De Morgan 1:</b> (x + y)' = x' · y'. <b>De Morgan 2:</b> (x · y)' = x' + y'.</li>
-      <li><b>Proof:</b> truth table with columns x, y, x+y, (x+y)', x', y', x'·y'. Last two columns are equal.</li>
-      <li><b>Proof of x + x'y = x + y:</b> (x + x')(x + y) = 1 · (x + y) = x + y.</li>
-    </ul>
+<li><b>Boolean algebra</b> uses OR (+), AND (·) and NOT (').</li>
+<li><b>Identity:</b> x + 0 = x; x · 1 = x.</li>
+<li><b>Idempotent:</b> x + x = x; x · x = x.</li>
+<li><b>Complement:</b> x + x' = 1; x · x' = 0.</li>
+<li><b>Commutative:</b> x + y = y + x; x · y = y · x.</li>
+<li><b>Associative:</b> x + (y + z) = (x + y) + z.</li>
+<li><b>Distributive:</b> x(y + z) = xy + xz.</li>
+<li><b>Absorption:</b> x + xy = x; x(x + y) = x.</li>
+<li><b>De Morgan 1:</b> (x + y)' = x' · y'. <b>De Morgan 2:</b> (x · y)' = x' + y'.</li>
+<li><b>Proof:</b> make a truth table. The last two columns are the same.</li>
+<li><b>Proof of x + x'y = x + y:</b> (x + x')(x + y) = 1 · (x + y) = x + y.</li>
+<li><b>Diagram:</b> draw the truth table and the gate picture.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 720 120">
         <text x="4" y="46">A</text><text x="4" y="70">B</text>
@@ -267,14 +272,16 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q4. Explain minterms, maxterms, SOP and POS forms.</span><span class="mk">4M</span></h3>
     <ul>
-      <li>A <b>minterm</b> is a product term with all variables once. Uncomplemented = 1, complemented = 0. Written mᵢ.</li>
-      <li>A <b>maxterm</b> is a sum term with all variables once. Uncomplemented = 0, complemented = 1. Written Mᵢ.</li>
-      <li>Same index: mᵢ' = Mᵢ. n variables give 2ⁿ minterms and 2ⁿ maxterms.</li>
-      <li><b>Canonical SOP:</b> sum of minterms where F = 1 → Σm(…).</li>
-      <li><b>Canonical POS:</b> product of maxterms where F = 0 → ΠM(…).</li>
-      <li><b>Standard SOP/POS:</b> some terms have fewer variables. Multiply by (x + x') = 1 to make it canonical.</li>
-      <li><b>SOP to POS:</b> missing minterm indices become maxterms.</li>
-    </ul>
+<li>A <b>minterm</b> is an AND term with every variable once. A normal variable means 1; a barred variable means 0.</li>
+<li>A <b>maxterm</b> is an OR term with every variable once. A normal variable means 0; a barred variable means 1.</li>
+<li>Same number: mᵢ' = Mᵢ.</li>
+<li>n variables give 2ⁿ minterms and 2ⁿ maxterms.</li>
+<li><b>SOP:</b> add the minterms that make F = 1. Write Σm(...).</li>
+<li><b>POS:</b> multiply the maxterms that make F = 0. Write ΠM(...).</li>
+<li><b>Standard form:</b> some terms are short. Multiply by (x + x') = 1 to make them full.</li>
+<li><b>SOP to POS:</b> the missing minterm numbers become the maxterm numbers.</li>
+<li><b>Diagram:</b> draw the 3-variable table.</li>
+</ul>
     <figure>
       <div class="tbl">
         <div class="tbl"><table>
@@ -296,12 +303,16 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q5. Explain logic gates with symbols and truth tables.</span><span class="mk">4M / Part A</span></h3>
     <ul>
-      <li><b>NOT:</b> Y = A'. <b>AND:</b> Y = A · B. <b>OR:</b> Y = A + B.</li>
-      <li><b>NAND:</b> Y = (A · B)'. <b>NOR:</b> Y = (A + B)'.</li>
-      <li><b>XOR:</b> Y = A'B + AB' = A ⊕ B (1 when inputs differ).</li>
-      <li><b>XNOR:</b> Y = (A ⊕ B)' (1 when inputs are equal).</li>
-      <li><b>Universal gates:</b> NAND and NOR, because all gates can be built from them.</li>
-    </ul>
+<li><b>NOT:</b> output is opposite. Y = A'.</li>
+<li><b>AND:</b> output is 1 only when all inputs are 1. Y = A·B.</li>
+<li><b>OR:</b> output is 0 only when all inputs are 0. Y = A+B.</li>
+<li><b>NAND:</b> AND then NOT. Y = (A·B)'.</li>
+<li><b>NOR:</b> OR then NOT. Y = (A+B)'.</li>
+<li><b>XOR:</b> output is 1 when inputs are different. Y = A⊕B.</li>
+<li><b>XNOR:</b> output is 1 when inputs are same. Y = (A⊕B)'.</li>
+<li><b>Universal gates:</b> NAND and NOR. All gates can be made from them.</li>
+<li><b>Diagram:</b> draw each symbol and its 2-input truth table.</li>
+</ul>
     <figure>
       <div class="svgrow">
         <figure><svg viewBox="0 0 120 62"><use href="#g-not" x="28" y="9" width="64" height="44"/></svg><figcaption>NOT · Y = A'</figcaption></figure>
@@ -322,18 +333,20 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q6. Explain the K-map method with rules, advantages and disadvantages.</span><span class="mk">4M</span></h3>
     <ul>
-      <li>A <b>K-map</b> is a graphical method to simplify Boolean expressions. It groups cells that differ in only one variable.</li>
-      <li>n variables → 2ⁿ cells. Rows and columns use <b>Gray code</b> (00, 01, 11, 10).</li>
-      <li><b>Rule 1:</b> write 1s for SOP minterms (or 0s for POS).</li>
-      <li><b>Rule 2:</b> group in powers of 2: pair (2), quad (4), octet (8), 16.</li>
-      <li><b>Rule 3:</b> groups may overlap and wrap around edges and corners.</li>
-      <li><b>Rule 4:</b> make groups as large as possible and as few as possible. Cover every 1.</li>
-      <li><b>Rule 5:</b> a group of 2ᵏ removes k variables. Keep constant variables. For SOP: 1 = uncomplemented, 0 = complemented.</li>
-      <li><b>Prime implicant:</b> largest possible group. <b>Essential PI:</b> covers a 1 not covered by any other group; must include it.</li>
-      <li><b>Don't-care:</b> output may be 0 or 1. Use as 1 only if it makes a bigger group.</li>
-      <li><b>Advantages:</b> simple, fast, visual, minimum gates, easy up to 4 variables.</li>
-      <li><b>Disadvantages:</b> hard for 5+ variables, not systematic, answer may not be unique.</li>
-    </ul>
+<li>A <b>K-map</b> is a picture used to simplify Boolean expressions.</li>
+<li>It joins boxes that differ in only one variable.</li>
+<li>n variables → 2ⁿ boxes. Use <b>Gray code</b> order: 00, 01, 11, 10.</li>
+<li><b>Rule 1:</b> put 1s for SOP (or 0s for POS).</li>
+<li><b>Rule 2:</b> make groups of 1, 2, 4, 8 or 16.</li>
+<li><b>Rule 3:</b> groups can overlap and can wrap around the edges.</li>
+<li><b>Rule 4:</b> make groups as big as possible. Cover every 1.</li>
+<li><b>Rule 5:</b> a group of 2ᵏ removes k variables. Keep the variables that do not change.</li>
+<li><b>Prime implicant:</b> the biggest possible group.</li>
+<li><b>Essential PI:</b> it covers a 1 that no other group covers. You must use it.</li>
+<li><b>Don't-care:</b> the output can be 0 or 1. Use it only to make a bigger group.</li>
+<li><b>Good:</b> fast and easy up to 4 variables. <b>Bad:</b> hard for 5 or more variables.</li>
+<li><b>Diagram:</b> draw the 4-variable map.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 440 275">
         <text x="87" y="54" class="tc t10">AB \ CD</text>
@@ -358,15 +371,18 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q7. What are universal gates? Realize gates using NAND and NOR.</span><span class="mk">4M</span></h3>
     <ul>
-      <li>A <b>universal gate</b> can build AND, OR and NOT by itself. <b>NAND and NOR are universal.</b></li>
-      <li><b>NOT using NAND:</b> join both inputs → A'. <b>AND using NAND:</b> NAND then NAND-inverter → AB (2 gates).</li>
-      <li><b>OR using NAND:</b> invert A and B with NANDs, then NAND → (A'B')' = A + B (3 gates).</li>
-      <li><b>XOR using NAND (4 gates):</b> N1=(AB)'; N2=(A·N1)'; N3=(B·N1)'; Y=(N2·N3)' = A⊕B.</li>
-      <li><b>NOT using NOR:</b> join both inputs → A'. <b>OR using NOR:</b> NOR then NOR-inverter → A + B (2 gates).</li>
-      <li><b>AND using NOR:</b> invert A and B with NORs, then NOR → (A'+B')' = AB (3 gates).</li>
-      <li><b>XOR using NOR (5 gates):</b> n1=(A+B)'; n2=(A+n1)'=A'B; n3=(B+n1)'=AB'; n4=(n2+n3)'=XNOR; Y=(n4+n4)' = XOR.</li>
-      <li><b>NAND is preferred:</b> cheaper and faster in CMOS.</li>
-    </ul>
+<li>A <b>universal gate</b> can make AND, OR and NOT by itself. NAND and NOR are universal.</li>
+<li><b>NOT with NAND:</b> join both inputs. Y = A'.</li>
+<li><b>AND with NAND:</b> NAND, then NAND as NOT. Y = AB. (2 gates)</li>
+<li><b>OR with NAND:</b> NOT A, NOT B, then NAND. Y = A+B. (3 gates)</li>
+<li><b>XOR with NAND:</b> 4 NAND gates. Y = A⊕B.</li>
+<li><b>NOT with NOR:</b> join both inputs. Y = A'.</li>
+<li><b>OR with NOR:</b> NOR, then NOR as NOT. Y = A+B. (2 gates)</li>
+<li><b>AND with NOR:</b> NOT A, NOT B, then NOR. Y = AB. (3 gates)</li>
+<li><b>XOR with NOR:</b> 5 NOR gates. Y = A⊕B.</li>
+<li>NAND is used more because it is faster and cheaper.</li>
+<li><b>Diagram:</b> draw the NAND and NOR circuits.</li>
+</ul>
     <figure>
       <div class="svgrow two">
         <figure>
@@ -484,11 +500,15 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q8. Explain parity generator and parity checker.</span><span class="mk">4M</span></h3>
     <ul>
-      <li>A <b>parity bit</b> is added so the total number of 1s is even (even parity) or odd (odd parity).</li>
-      <li><b>Even parity generator:</b> P = A ⊕ B ⊕ C. <b>Odd parity generator:</b> P = (A ⊕ B ⊕ C)'.</li>
-      <li><b>Checker:</b> XOR all received bits including parity. Output 0 → no error. Output 1 → error detected.</li>
-      <li><b>Limitation:</b> detects only odd number of errors. Cannot detect 2-bit errors. Cannot correct errors.</li>
-    </ul>
+<li>A <b>parity bit</b> is an extra bit. It makes the number of 1s even or odd.</li>
+<li><b>Even parity:</b> total 1s is even. <b>Odd parity:</b> total 1s is odd.</li>
+<li><b>Even generator:</b> P = A ⊕ B ⊕ C.</li>
+<li><b>Odd generator:</b> P = (A ⊕ B ⊕ C)'.</li>
+<li><b>Checker:</b> XOR all bits, including P.</li>
+<li>Output 0 = no error. Output 1 = error.</li>
+<li>It finds only an odd number of errors. It cannot fix the error.</li>
+<li><b>Diagram:</b> draw the XOR tree.</li>
+</ul>
     <figure>
       <div class="svgrow">
         <figure>
@@ -525,10 +545,13 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q9. Write a short note on AOI logic.</span><span class="mk">2M / 4M</span></h3>
     <ul>
-      <li><b>AOI = AND-OR-INVERT.</b> AND gate → OR gate → inverter.</li>
-      <li>NAND-NAND is equivalent to AND-OR. NOR-NOR is equivalent to OR-AND.</li>
-      <li>Two-level forms: AND-OR, OR-AND, NAND-NAND, NOR-NOR, AND-NOR, OR-NAND.</li>
-    </ul>
+<li><b>AOI</b> means <b>AND-OR-INVERT</b>.</li>
+<li>First AND, then OR, then NOT.</li>
+<li>NAND-NAND is the same as AND-OR.</li>
+<li>NOR-NOR is the same as OR-AND.</li>
+<li>Two-level forms: AND-OR, OR-AND, NAND-NAND, NOR-NOR.</li>
+<li><b>Diagram:</b> draw AND → OR → bubble.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 380 100">
         <text x="6" y="42">A</text><text x="6" y="66">B</text><text x="140" y="66">C</text>
@@ -551,12 +574,13 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q10. Explain combinational circuit: block diagram, analysis and design procedure.</span><span class="mk">4M · Jan 2025 Q8a</span></h3>
     <ul>
-      <li>A <b>combinational circuit</b> output depends only on present inputs. It has <b>no memory, no feedback, no clock</b>.</li>
-      <li>Examples: adders, subtractors, comparator, decoder, encoder, MUX, DEMUX.</li>
-      <li><b>vs sequential:</b> combinational has no memory; sequential has flip-flop memory and feedback.</li>
-      <li><b>Analysis procedure:</b> (1) label every gate output → (2) write each gate equation from inputs → (3) find output equations → (4) draw truth table and identify the function.</li>
-      <li><b>Design procedure:</b> (1) find inputs and outputs → (2) draw truth table → (3) simplify with K-map → (4) draw logic diagram → (5) verify.</li>
-    </ul>
+<li>A <b>combinational circuit</b> output depends only on the inputs now.</li>
+<li>It has <b>no memory, no feedback and no clock</b>.</li>
+<li>Examples: adder, subtractor, comparator, decoder, encoder, MUX.</li>
+<li><b>Analysis:</b> label each gate → write its equation → find the output equation → make the truth table.</li>
+<li><b>Design:</b> find inputs and outputs → truth table → K-map → logic diagram → check.</li>
+<li><b>Diagram:</b> draw inputs → box → outputs.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 520 135">
         <text x="10" y="48">X1</text><text x="10" y="70">X2</text><text x="10" y="92">Xn</text>
@@ -578,15 +602,19 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q11. Explain decoder, encoder and priority encoder with applications.</span><span class="mk">4M</span></h3>
     <ul>
-      <li>A <b>decoder</b> converts n inputs into 2ⁿ outputs. Only one output is active for each input.</li>
-      <li><b>2-to-4 decoder:</b> Y0=A'B', Y1=A'B, Y2=AB', Y3=AB (four AND gates). Enable input turns all outputs OFF when inactive.</li>
-      <li><b>Decoder uses:</b> memory address selection, demux, 7-segment display, instruction decoding.</li>
-      <li>An <b>encoder</b> is the reverse of decoder: 2ⁿ inputs → n-bit code. Only one input must be high.</li>
-      <li><b>8-to-3 encoder:</b> A0=D1+D3+D5+D7; A1=D2+D3+D6+D7; A2=D4+D5+D6+D7.</li>
-      <li><b>Problem:</b> two high inputs give a wrong code. A <b>priority encoder</b> gives the code of the highest-priority active input.</li>
-      <li>4 inputs, D3 highest: A1=D3+D2; A0=D3+D2'D1; V=D0+D1+D2+D3.</li>
-      <li><b>Uses:</b> interrupt requests and keyboard encoding.</li>
-    </ul>
+<li>A <b>decoder</b> turns n input bits into 2ⁿ output lines. Only one output is ON.</li>
+<li><b>2-to-4 decoder:</b> Y0=A'B', Y1=A'B, Y2=AB', Y3=AB.</li>
+<li>Enable pin turns all outputs OFF when it is 0.</li>
+<li>Uses: memory address, 7-segment display, demux.</li>
+<li>An <b>encoder</b> does the opposite. It turns 2ⁿ input lines into n bits.</li>
+<li>Only one input must be ON.</li>
+<li><b>8-to-3 encoder:</b> A0=D1+D3+D5+D7; A1=D2+D3+D6+D7; A2=D4+D5+D6+D7.</li>
+<li>If two inputs are ON, the code is wrong.</li>
+<li>A <b>priority encoder</b> gives the code of the most important input.</li>
+<li>For D3 highest: A1=D3+D2; A0=D3+D2'D1; V=D0+D1+D2+D3.</li>
+<li>Uses: interrupts, keyboard.</li>
+<li><b>Diagram:</b> draw the decoder and encoder.</li>
+</ul>
     <figure>
       <div class="svgrow">
         <figure>
@@ -625,12 +653,15 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q12. Explain multiplexer and demultiplexer with applications.</span><span class="mk">4M</span></h3>
     <ul>
-      <li>A <b>MUX</b> selects one data input and sends it to one output. Select lines control the selection. n select lines → 2ⁿ data inputs.</li>
-      <li><b>2:1 MUX:</b> Y = S'D0 + S D1. <b>4:1 MUX:</b> Y = S1'S0'D0 + S1'S0D1 + S1S0'D2 + S1S0D3.</li>
-      <li><b>MUX uses:</b> data routing, time-division multiplexing, parallel-to-serial conversion, Boolean function implementation.</li>
-      <li>A <b>DEMUX</b> is the reverse: one input goes to one of 2ⁿ outputs. A decoder with enable works as a DEMUX.</li>
-      <li><b>DEMUX uses:</b> data distribution.</li>
-    </ul>
+<li>A <b>MUX</b> picks one input and sends it to one output.</li>
+<li>Select lines choose the input. n select lines → 2ⁿ inputs.</li>
+<li><b>2:1 MUX:</b> Y = S'D0 + S D1.</li>
+<li><b>4:1 MUX:</b> Y = S1'S0'D0 + S1'S0D1 + S1S0'D2 + S1S0D3.</li>
+<li>Uses: data routing, parallel to serial, logic functions.</li>
+<li>A <b>DEMUX</b> does the opposite. One input goes to one of 2ⁿ outputs.</li>
+<li>A decoder with enable can work as a DEMUX.</li>
+<li><b>Diagram:</b> draw the 4:1 MUX and 1:4 DEMUX.</li>
+</ul>
     <figure>
       <div class="svgrow">
         <figure>
@@ -668,13 +699,16 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q13. Explain magnitude comparator.</span><span class="mk">4M</span></h3>
     <ul>
-      <li>A <b>magnitude comparator</b> compares two binary numbers A and B. Outputs: A &gt; B, A = B, A &lt; B.</li>
-      <li><b>1-bit:</b> A&gt;B = AB'; A=B = A'B'+AB; A&lt;B = A'B.</li>
-      <li><b>2-bit:</b> compare MSBs A1, B1 first. If equal, compare A0, B0.</li>
-      <li><b>A = B:</b> (A1 XNOR B1)(A0 XNOR B0).</li>
-      <li><b>A &gt; B:</b> A1B1' + (A1 XNOR B1)A0B0'. <b>A &lt; B:</b> A1'B1 + (A1 XNOR B1)A0'B0.</li>
-      <li><b>Uses:</b> ALU, compare-and-branch, control decisions.</li>
-    </ul>
+<li>A <b>comparator</b> compares two numbers A and B.</li>
+<li>It gives A &gt; B, A = B and A &lt; B.</li>
+<li><b>1-bit:</b> A&gt;B=AB'; A=B=A'B'+AB; A&lt;B=A'B.</li>
+<li><b>2-bit:</b> check the first bits A1 and B1. If they are equal, check A0 and B0.</li>
+<li><b>A=B:</b> (A1 XNOR B1)(A0 XNOR B0).</li>
+<li><b>A&gt;B:</b> A1B1' + (A1 XNOR B1)A0B0'.</li>
+<li><b>A&lt;B:</b> A1'B1 + (A1 XNOR B1)A0'B0.</li>
+<li>Uses: ALU, compare and branch.</li>
+<li><b>Diagram:</b> draw the block.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 460 150">
         <text x="14" y="60">A (n bits)</text><text x="14" y="100">B (n bits)</text>
@@ -693,12 +727,16 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q14. Explain half adder and full adder.</span><span class="mk">4M</span></h3>
     <ul>
-      <li><b>Half adder:</b> adds two bits A and B. No carry input. <b>S = A ⊕ B; C = A·B.</b></li>
-      <li><b>Full adder:</b> adds A, B and Cin. <b>S = A⊕B⊕Cin; Cout = AB + Cin(A⊕B).</b></li>
-      <li><b>4-bit parallel adder:</b> four full adders in cascade. Carry moves stage by stage (ripple-carry adder).</li>
-      <li><b>Half subtractor:</b> D = A⊕B; Borrow = A'B. <b>Full subtractor:</b> D = A⊕B⊕Bin; Bout = A'B + Bin(A⊕B)'.</li>
-      <li><b>Uses:</b> ALU, counters and address calculation.</li>
-    </ul>
+<li>A <b>half adder</b> adds two bits A and B. It has no carry input.</li>
+<li><b>S = A ⊕ B; C = A·B.</b></li>
+<li>A <b>full adder</b> adds A, B and Cin.</li>
+<li><b>S = A⊕B⊕Cin; Cout = AB + Cin(A⊕B).</b></li>
+<li>A <b>4-bit adder</b> joins four full adders. The carry moves to the next adder.</li>
+<li><b>Half subtractor:</b> D=A⊕B; Borrow=A'B.</li>
+<li><b>Full subtractor:</b> D=A⊕B⊕Bin; Bout=A'B+Bin(A⊕B)'.</li>
+<li>Uses: ALU, counters, addresses.</li>
+<li><b>Diagram:</b> draw the half adder and full adder.</li>
+</ul>
     <figure>
       <div class="svgrow" style="grid-template-columns:1fr">
         <figure>
@@ -741,12 +779,15 @@ html[data-theme="dark"], html[data-theme="dark"] body{background:#0a0a0a;color:v
   <div class="card">
     <h3 class="q"><span>Q15. Explain HDL and its modelling styles.</span><span class="mk">4M</span></h3>
     <ul>
-      <li><b>HDL = Hardware Description Language.</b> It describes digital circuits in text form. Used for simulation, verification and synthesis. Examples: Verilog, VHDL.</li>
-      <li><b>Gate-level:</b> connection of gate primitives (<code>and</code>, <code>or</code>, <code>xor</code>).</li>
-      <li><b>Dataflow:</b> continuous assignments (<code>assign</code>) with Boolean equations.</li>
-      <li><b>Behavioural:</b> procedural blocks (<code>always</code>) with if-else and case.</li>
-      <li>Skeleton: <code>module name(inputs, outputs); ... endmodule</code>.</li>
-    </ul>
+<li><b>HDL</b> means Hardware Description Language. It writes a circuit in text.</li>
+<li>It is used to test and build circuits. Examples: Verilog, VHDL.</li>
+<li><b>Gate-level:</b> write the gates (and, or, xor).</li>
+<li><b>Dataflow:</b> write equations with <code>assign</code>.</li>
+<li><b>Behavioural:</b> write steps with <code>always</code>, if-else and case.</li>
+<li><b>Half adder dataflow:</b> <code>assign S = A ^ B; assign C = A &amp; B;</code></li>
+<li><b>Half adder gate-level:</b> <code>xor (S, A, B); and (C, A, B);</code></li>
+<li><b>Diagram:</b> write the three code boxes.</li>
+</ul>
     <figure>
       <pre>// Dataflow half adder
 assign S = A ^ B;
@@ -771,14 +812,16 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q16. Explain sequential circuit, latch and flip-flop.</span><span class="mk">4M</span></h3>
     <ul>
-      <li>A <b>sequential circuit</b> output depends on present inputs and present state. State is stored in memory elements called flip-flops.</li>
-      <li><b>vs combinational:</b> sequential has memory, feedback and clock.</li>
-      <li>A <b>latch</b> is level-sensitive. It follows input while enable is active.</li>
-      <li><b>SR latch (NOR):</b> S=1,R=0 → Set; S=0,R=1 → Reset; S=0,R=0 → Hold; S=1,R=1 → invalid.</li>
-      <li>A <b>flip-flop</b> is edge-triggered. It changes only at the clock edge.</li>
-      <li><b>Level triggering:</b> responds for the whole active level; many changes possible. <b>Edge triggering:</b> responds only at the clock edge; one change per clock.</li>
-      <li><b>Setup time:</b> data stable before clock edge. <b>Hold time:</b> data stable after clock edge.</li>
-    </ul>
+<li>A <b>sequential circuit</b> output depends on the inputs and the past state.</li>
+<li>The past state is kept in <b>flip-flops</b> (memory).</li>
+<li>It has memory, feedback and a clock. A combinational circuit has none.</li>
+<li>A <b>latch</b> works when the enable is high. It follows the input.</li>
+<li><b>SR latch:</b> S=1,R=0 set; S=0,R=1 reset; S=0,R=0 hold; S=1,R=1 not allowed.</li>
+<li>A <b>flip-flop</b> changes only at the clock edge.</li>
+<li><b>Level trigger:</b> works while the clock is high. <b>Edge trigger:</b> works only at the edge.</li>
+<li><b>Setup time:</b> data must be ready before the edge. <b>Hold time:</b> data must stay after the edge.</li>
+<li><b>Diagram:</b> draw the sequential block and the SR latch.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 520 235">
         <text x="10" y="59">X1</text><text x="10" y="79">X2</text><text x="10" y="99">Xn</text>
@@ -807,12 +850,14 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q17. Give truth table and characteristic equation of SR, JK, D, T flip-flops.</span><span class="mk">4M</span></h3>
     <ul>
-      <li><b>SR:</b> Q⁺ = S + R'Q, with SR = 0. 00 Hold; 01 Reset; 10 Set; 11 Invalid.</li>
-      <li><b>JK:</b> Q⁺ = JQ' + K'Q. 00 Hold; 01 Reset; 10 Set; 11 Toggle (Q⁺ = Q'). JK removes the invalid state of SR.</li>
-      <li><b>D:</b> Q⁺ = D. Output follows D at clock edge. No invalid state.</li>
-      <li><b>T:</b> Q⁺ = T ⊕ Q. T=0 Hold; T=1 Toggle.</li>
-      <li><b>Uses:</b> D in registers and shift registers; T in counters.</li>
-    </ul>
+<li><b>SR:</b> Q⁺ = S + R'Q, with SR = 0. 00 hold, 01 reset, 10 set, 11 not allowed.</li>
+<li><b>JK:</b> Q⁺ = JQ' + K'Q. 00 hold, 01 reset, 10 set, 11 toggle.</li>
+<li>JK fixes the bad state of SR.</li>
+<li><b>D:</b> Q⁺ = D. It follows D at the clock edge.</li>
+<li><b>T:</b> Q⁺ = T ⊕ Q. T=0 hold, T=1 toggle.</li>
+<li>D is used in registers. T is used in counters.</li>
+<li><b>Diagram:</b> draw the four symbols and the table.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 780 140">
         <g>
@@ -871,15 +916,16 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q18. Explain race-around in JK flip-flop and master-slave JK flip-flop.</span><span class="mk">4M · Jan 2025 Q5a</span></h3>
     <ul>
-      <li><b>Race-around:</b> unstable condition in JK flip-flop when J = K = 1 (toggle mode).</li>
-      <li>If clock width t_p &gt; propagation delay t_pd, output toggles again and again in one clock pulse.</li>
-      <li><b>Condition:</b> t_p &gt; t_pd. Toggles ≈ t_p / t_pd. Example: Q goes 0→1→0→1… until clock falls. Final value is unknown.</li>
-      <li><b>Master-Slave solution:</b> two JK flip-flops in series: Master and Slave.</li>
-      <li>Clock goes to Master directly. Inverter feeds clock to Slave. Master active when CLK=1; Slave active when CLK=0.</li>
-      <li>While CLK=1, Master stores the result. Slave is OFF, so Q does not change.</li>
-      <li>When CLK falls 1→0, Slave copies Master to Q. So Q changes once per clock pulse. Race-around is removed.</li>
-      <li>Edge-triggered flip-flop is a better remedy.</li>
-    </ul>
+<li><b>Race-around</b> happens in a JK flip-flop when J=K=1.</li>
+<li>Then the flip-flop toggles again and again.</li>
+<li>If the clock is wider than the delay (t_p &gt; t_pd), the last value is not known.</li>
+<li><b>Master-slave fix:</b> use two JK flip-flops, Master and Slave.</li>
+<li>Clock goes to Master. An inverter gives the opposite clock to Slave.</li>
+<li>When CLK=1, Master stores. Slave is OFF, so Q does not change.</li>
+<li>When CLK goes 1→0, Slave copies Master to Q.</li>
+<li>So Q changes only once per clock. Race-around is gone.</li>
+<li><b>Diagram:</b> draw Master → Slave with the inverter.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 560 175">
         <text x="200" y="18" class="tc t10">Master ON when CLK = 1</text>
@@ -909,13 +955,22 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q19. Explain steps in design of synchronous sequential circuit. Define state diagram, state table, state assignment.</span><span class="mk">4M</span></h3>
     <ul>
-      <li><b>Steps:</b> (1) draw state diagram → (2) write state table → (3) reduce equivalent states → (4) assign binary state codes → (5) choose flip-flop and write excitation table → (6) derive input equations using K-maps → (7) draw logic diagram → (8) verify.</li>
-      <li><b>State diagram:</b> circles = states; arrows = transitions labelled input/output.</li>
-      <li><b>State table:</b> lists present state, input, next state, output.</li>
-      <li><b>State assignment:</b> binary code for each state, e.g. S0=00, S1=01. Flip-flops needed = ⌈log₂(states)⌉.</li>
-      <li><b>Moore:</b> output depends only on state. <b>Mealy:</b> output depends on state and input.</li>
-      <li><b>Excitation tables:</b> SR: 0→0: 0X; 0→1: 10; 1→0: 01; 1→1: X0. JK: 0→0: 0X; 0→1: 1X; 1→0: X1; 1→1: X0. D: D = Q⁺. T: T = Q ⊕ Q⁺.</li>
-    </ul>
+<li><b>Step 1:</b> draw the state diagram.</li>
+<li><b>Step 2:</b> write the state table.</li>
+<li><b>Step 3:</b> remove equal states.</li>
+<li><b>Step 4:</b> give each state a binary code.</li>
+<li><b>Step 5:</b> choose the flip-flop and write its excitation table.</li>
+<li><b>Step 6:</b> use K-maps to find the input equations.</li>
+<li><b>Step 7:</b> draw the circuit.</li>
+<li><b>Step 8:</b> check it.</li>
+<li><b>State diagram:</b> circles are states. Arrows are changes, labelled input/output.</li>
+<li><b>State table:</b> present state, input, next state, output.</li>
+<li><b>State assignment:</b> code for each state, e.g. S0=00, S1=01.</li>
+<li>Number of flip-flops = ⌈log₂(states)⌉.</li>
+<li><b>Moore:</b> output depends only on state. <b>Mealy:</b> output depends on state and input.</li>
+<li><b>Excitation:</b> SR 0→0:0X, 0→1:10, 1→0:01, 1→1:X0. JK 0→0:0X, 0→1:1X, 1→0:X1, 1→1:X0. D: D=Q⁺. T: T=Q⊕Q⁺.</li>
+<li><b>Diagram:</b> draw the state diagram.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 520 130">
         <line class="w" x1="18" y1="18" x2="48" y2="40" marker-end="url(#ah)"/><text x="8" y="12" class="t10">Reset</text>
@@ -937,13 +992,17 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q20. Explain shift registers and serial/parallel conversion.</span><span class="mk">4M · Jan 2025 Q8b</span></h3>
     <ul>
-      <li>A <b>register</b> stores many bits using flip-flops. A <b>shift register</b> shifts bits left or right on each clock.</li>
-      <li><b>SISO:</b> serial in, serial out. n clocks for n bits. Works as delay line.</li>
-      <li><b>SIPO:</b> serial in, parallel out. <b>PISO:</b> parallel in, serial out. <b>PIPO:</b> parallel in, parallel out (buffer).</li>
-      <li><b>Serial to parallel (SIPO):</b> serial data → D of FF1; Q1 → D of FF2; Q2 → D of FF3; same clock to all. After n clocks, all bits appear on Q1…Qn in parallel.</li>
-      <li><b>Parallel to serial (PISO):</b> load all bits in parallel using load control. Then shift right each clock. One bit exits per clock.</li>
-      <li><b>Uses:</b> communication data conversion, bit shifting, delay lines, ring/Johnson counters.</li>
-    </ul>
+<li>A <b>register</b> stores many bits in flip-flops.</li>
+<li>A <b>shift register</b> moves bits left or right on each clock.</li>
+<li><b>SISO:</b> in serial, out serial. It delays the bits.</li>
+<li><b>SIPO:</b> in serial, out parallel.</li>
+<li><b>PISO:</b> in parallel, out serial.</li>
+<li><b>PIPO:</b> in parallel, out parallel. It is a buffer.</li>
+<li><b>Serial to parallel:</b> data goes to FF1. Q1→FF2, Q2→FF3. Same clock. After n clocks, all bits are ready.</li>
+<li><b>Parallel to serial:</b> load all bits. Then shift. One bit comes out each clock.</li>
+<li>Uses: data conversion, delay, counters.</li>
+<li><b>Diagram:</b> draw SISO, SIPO, PISO, PIPO.</li>
+</ul>
     <figure>
       <div class="svgrow two">
         <figure>
@@ -1016,15 +1075,18 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q21. Compare asynchronous and synchronous counters. Explain ripple, mod-N, ring and Johnson counters.</span><span class="mk">4M</span></h3>
     <ul>
-      <li>A <b>counter</b> goes through a fixed state sequence on each clock.</li>
-      <li><b>Asynchronous (ripple):</b> only FF0 gets external clock. Each FF output clocks the next FF. State change ripples LSB to MSB. Cumulative delay. Simple and cheap but slow.</li>
-      <li><b>4-bit ripple up-counter (positive-edge JK):</b> J=K=1 for all FFs. Clock → FF0. Q0 → clock FF1; Q1 → FF2; Q2 → FF3. Counts 0000 to 1111, then 0000. Each FF divides frequency by 2.</li>
-      <li><b>Synchronous:</b> all FFs get the same clock together. Extra logic decides which FFs toggle. Faster, no ripple delay. Used in high-speed circuits.</li>
-      <li><b>Modulo-N:</b> counts N states then returns to 0 (mod-10: 0–9; mod-6: 0–5).</li>
-      <li><b>Up/down:</b> direction input selects up or down counting.</li>
-      <li><b>Ring counter:</b> circular shift register with one 1 moving. n FFs → n states.</li>
-      <li><b>Johnson counter:</b> ring with inverted feedback. n FFs → 2n states.</li>
-    </ul>
+<li>A <b>counter</b> goes through a fixed set of states on each clock.</li>
+<li><b>Ripple (asynchronous):</b> only FF0 gets the clock. Each FF clocks the next one.</li>
+<li>The change moves from LSB to MSB. It is slow but simple.</li>
+<li><b>4-bit ripple up-counter:</b> J=K=1 for all. Clock→FF0. Q0→FF1, Q1→FF2, Q2→FF3. It counts 0000 to 1111.</li>
+<li>Each FF divides the clock by 2.</li>
+<li><b>Synchronous:</b> all FFs get the same clock. Extra logic decides which FF toggles. It is fast.</li>
+<li><b>Mod-N:</b> counts N states, then goes back to 0. Mod-10 counts 0–9.</li>
+<li><b>Up/down:</b> a direction input selects up or down.</li>
+<li><b>Ring:</b> one 1 moves in a circle. n FFs → n states.</li>
+<li><b>Johnson:</b> ring with inverted feedback. n FFs → 2n states.</li>
+<li><b>Diagram:</b> draw the ripple and synchronous counters.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 500 150">
         <text x="250" y="20" class="tc t10">J = K = 1 for all FFs</text>
@@ -1101,15 +1163,18 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q22. Explain ROM and its types.</span><span class="mk">4M · Jan 2025 Q6a</span></h3>
     <ul>
-      <li><b>ROM = Read Only Memory.</b> Non-volatile memory. Data stays when power is off. Normally only read; written during manufacture or programming.</li>
-      <li><b>Structure:</b> k address inputs → decoder selects 1 of 2ᵏ words → n output lines. It is a 2ᵏ × n ROM.</li>
-      <li><b>Mask ROM:</b> programmed during manufacture with a photomask. Data cannot change. Cheap in bulk.</li>
-      <li><b>PROM:</b> user programs once with a PROM burner using fuse links. Cannot reprogram.</li>
-      <li><b>EPROM:</b> programmed electrically, erased by UV light through a quartz window (20–30 min). Can reprogram many times.</li>
-      <li><b>EEPROM:</b> programmed and erased electrically, byte by byte. Can reprogram inside the circuit. <b>Flash</b> = fast block-erasable EEPROM.</li>
-      <li><b>ROM as logic:</b> decoder makes all minterms; OR array sums selected ones. Any SOP function can be built.</li>
-      <li><b>Uses:</b> firmware, lookup tables, microcode, Boolean functions.</li>
-    </ul>
+<li><b>ROM</b> means Read Only Memory. It keeps data when power is off.</li>
+<li>It is normally only read. Data is written when it is made or programmed.</li>
+<li><b>Structure:</b> k address bits → decoder → 2ᵏ words → n output bits. It is a 2ᵏ × n ROM.</li>
+<li><b>Mask ROM:</b> written when made. It cannot be changed.</li>
+<li><b>PROM:</b> you write it once. It cannot be changed.</li>
+<li><b>EPROM:</b> write with electricity. Erase with UV light. You can use it again.</li>
+<li><b>EEPROM:</b> write and erase with electricity. You can use it again and again.</li>
+<li><b>Flash</b> is a fast EEPROM.</li>
+<li><b>ROM as logic:</b> the decoder makes all minterms. The OR array adds the ones you want.</li>
+<li>Uses: firmware, lookup tables, microcode.</li>
+<li><b>Diagram:</b> draw address → decoder → array → outputs.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 570 150">
         <text x="8" y="50">A0</text><text x="8" y="70">A1</text><text x="8" y="90">Ak−1</text>
@@ -1136,13 +1201,14 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q23. Explain PROM, PAL and PLA configurations.</span><span class="mk">4M/8M</span></h3>
     <ul>
-      <li>A <b>PLD</b> is a reconfigurable IC with an AND array and an OR array. It implements SOP functions.</li>
-      <li><b>PROM:</b> fixed AND array (full decoder) + programmable OR array. Makes all 2ⁿ minterms. Used as memory/lookup table.</li>
-      <li><b>PAL:</b> programmable AND array + fixed OR array. Fixed product terms per OR gate. Product terms not shared. Cheaper and faster than PLA.</li>
-      <li><b>PLA:</b> both AND and OR arrays are programmable. Product terms can be shared by any output. Most flexible, but slower and costlier.</li>
-      <li><b>Array symbol:</b> horizontal line = product term; vertical lines = true and complement inputs. Dot = connected; cross = programmable link.</li>
-      <li><b>Comparison:</b> PROM = fixed AND / programmable OR; PAL = programmable AND / fixed OR; PLA = both programmable.</li>
-    </ul>
+<li>A <b>PLD</b> is a chip with an AND array and an OR array. It makes SOP functions.</li>
+<li><b>PROM:</b> AND array is fixed. OR array is programmable. It makes all minterms.</li>
+<li><b>PAL:</b> AND array is programmable. OR array is fixed. It is cheap and fast.</li>
+<li><b>PLA:</b> both arrays are programmable. It is the most flexible.</li>
+<li><b>Array symbol:</b> a line is a product term. A dot means connected. A cross means programmable.</li>
+<li><b>Compare:</b> PROM = fixed AND / programmable OR. PAL = programmable AND / fixed OR. PLA = both programmable.</li>
+<li><b>Diagram:</b> draw the three block diagrams.</li>
+</ul>
     <figure>
       <div class="svgrow two">
         <figure>
@@ -1191,11 +1257,14 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q24. Explain internal structure of PLA and programming table.</span><span class="mk">4M/8M</span></h3>
     <ul>
-      <li><b>PLA structure:</b> n inputs → buffers/inverters (true and complement lines) → programmable AND array (k product terms) → programmable OR array (m outputs) → output buffers. Any product term can go to any output.</li>
-      <li><b>PLA table steps:</b> (1) simplify each function to SOP → (2) list different product terms, remove duplicates → (3) number T1, T2, … → (4) AND column: mark literals in each term → (5) OR column: put cross for every output using that term.</li>
-      <li><b>PAL working:</b> inputs → programmable AND array → OR gates with fixed inputs. Table marks AND literals; OR links are fixed.</li>
-      <li><b>Comparison:</b> PLA is most flexible. PAL is cheaper and faster. PROM is simple but uses all minterms.</li>
-    </ul>
+<li><b>PLA structure:</b> inputs → buffers → AND array → OR array → output buffers.</li>
+<li>The AND array makes product terms. The OR array adds them.</li>
+<li>Any product term can go to any output.</li>
+<li><b>Table steps:</b> simplify to SOP → list product terms → number them → mark the inputs in the AND column → mark the outputs in the OR column.</li>
+<li><b>PAL:</b> the AND array is programmable. The OR links are fixed.</li>
+<li>PLA is the most flexible. PAL is cheaper and faster.</li>
+<li><b>Diagram:</b> draw the PLA block and the table.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 640 130">
         <text x="8" y="50">A</text><text x="8" y="70">B</text><text x="8" y="90">C</text>
@@ -1235,14 +1304,17 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q25. Explain RAM, SRAM, DRAM, memory decoding, read and write operations.</span><span class="mk">4M</span></h3>
     <ul>
-      <li><b>RAM = Random Access Memory.</b> Read/write memory. Volatile: data lost when power is off. Any location is accessed in the same time.</li>
-      <li><b>SRAM:</b> each bit in a latch/flip-flop (6 transistors). Keeps data while powered. Fast, costly, low density. Used in cache.</li>
-      <li><b>DRAM:</b> each bit as charge on a capacitor (1 transistor + 1 capacitor). Needs periodic refresh. Slower, cheap, high density. Used as main memory.</li>
-      <li><b>Organisation:</b> words × bits. 32 × 4 = 32 words of 4 bits = 128 bits. Address lines = log₂(32) = 5. Data lines = 4.</li>
-      <li><b>Memory decoding:</b> decoder selects one word line from 2ᵏ lines. Selected word is used for read or write.</li>
-      <li><b>Read:</b> apply address, enable read → data of selected word appears on data bus.</li>
-      <li><b>Write:</b> apply address and data, enable write → data is stored in selected word.</li>
-    </ul>
+<li><b>RAM</b> means Random Access Memory. You can read and write it.</li>
+<li>It is volatile: data is lost when power is off.</li>
+<li>Any address is reached in the same time.</li>
+<li><b>SRAM:</b> each bit is in a flip-flop. It is fast, costly and low density. Used in cache.</li>
+<li><b>DRAM:</b> each bit is a capacitor charge. It needs refresh. It is slow, cheap and high density. Used in main memory.</li>
+<li><b>32 × 4:</b> 32 words of 4 bits = 128 bits. 5 address lines, 4 data lines.</li>
+<li><b>Decoder:</b> picks one word line from 2ᵏ lines.</li>
+<li><b>Read:</b> give address, turn on read, data comes out.</li>
+<li><b>Write:</b> give address and data, turn on write, data is saved.</li>
+<li><b>Diagram:</b> draw the 32×4 block.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 600 170">
         <text x="8" y="50" class="t10">A0–A4</text><text x="8" y="64" class="t10">(5 lines)</text>
@@ -1272,14 +1344,18 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q26. Explain Hamming code and its significance.</span><span class="mk">4M · Jan 2025 Q9a</span></h3>
     <ul>
-      <li>Noise can flip bits. Extra bits are added to detect or correct errors. <b>Parity check</b> detects errors but cannot correct them.</li>
-      <li><b>Hamming code</b> corrects a single-bit error and detects a two-bit error.</li>
-      <li><b>Parity bits:</b> 2ʳ ≥ m + r + 1 (m = data bits, r = parity bits). m=4 → r=3 → 7-bit code. m=8 → r=4 → 12-bit code. m=11 → r=4 → 15-bit code.</li>
-      <li><b>Positions:</b> number 1 to m+r. Parity bits at powers of 2: 1, 2, 4, 8. Data bits at others: 3, 5, 6, 7, 9, 10, 11, 12.</li>
-      <li><b>Even parity rule:</b> P1 covers 1,3,5,7,9,11,13,15. P2 covers 2,3,6,7,10,11,14,15. P4 covers 4,5,6,7,12,13,14,15. P8 covers 8 to 15. Each parity bit = XOR of covered data bits (complement for odd parity).</li>
-      <li><b>Receiver:</b> recompute C1, C2, C4, C8. All zero → no error. Else binary C8 C4 C2 C1 = position of wrong bit. Flip that bit to correct it.</li>
-      <li><b>Significance:</b> single-error correction and double-error detection at low cost. <b>Uses:</b> ECC memory, cache, RAM, digital communication.</li>
-    </ul>
+<li>Noise can change bits. We add extra bits to find or fix errors.</li>
+<li><b>Parity</b> finds an error but cannot fix it.</li>
+<li><b>Hamming code</b> fixes one-bit errors and finds two-bit errors.</li>
+<li><b>Parity bits:</b> 2ʳ ≥ m + r + 1. m=4 → r=3 → 7 bits. m=8 → r=4 → 12 bits.</li>
+<li><b>Positions:</b> parity bits at 1, 2, 4, 8. Data bits at 3, 5, 6, 7, 9, 10, 11, 12.</li>
+<li><b>Even parity:</b> P1 covers 1,3,5,7,9,11. P2 covers 2,3,6,7,10,11. P4 covers 4,5,6,7,12. P8 covers 8–12.</li>
+<li>Each parity bit is the XOR of its data bits.</li>
+<li><b>At the receiver:</b> find C1, C2, C4, C8. All 0 = no error.</li>
+<li>If not 0, C8 C4 C2 C1 is the position of the bad bit. Flip it.</li>
+<li>Uses: ECC memory, cache, RAM, communication.</li>
+<li><b>Diagram:</b> draw the 12-bit layout.</li>
+</ul>
     <figure>
       <svg viewBox="0 0 660 165">
         <text x="20" y="16" class="t10">Position</text>
@@ -1314,12 +1390,13 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q27. Short notes on sequential PLDs: CPLD and FPGA.</span><span class="mk">4M</span></h3>
     <ul>
-      <li><b>Combinational PLD:</b> output depends only on inputs (PROM, PAL, PLA). <b>Sequential PLD:</b> combinational PLD + flip-flops + feedback. Builds sequential circuits.</li>
-      <li><b>CPLD:</b> many PAL-like blocks (macrocells) with AND-OR array and flip-flop, joined by programmable interconnect. Predictable timing; good for wide control logic.</li>
-      <li><b>FPGA:</b> many configurable logic blocks, programmable interconnects and I/O blocks. Each block has a look-up table (LUT) and flip-flops.</li>
-      <li>High density, high speed, reprogrammable. Used for prototyping and high-speed systems.</li>
-      <li><b>LUT:</b> small RAM storing a truth table. k inputs → 2ᵏ × 1 LUT.</li>
-    </ul>
+<li>A <b>combinational PLD</b> output depends only on inputs.</li>
+<li>A <b>sequential PLD</b> has flip-flops too. It can build sequential circuits.</li>
+<li><b>CPLD:</b> many small logic blocks with AND-OR and a flip-flop. They are joined by a programmable wire. Timing is predictable.</li>
+<li><b>FPGA:</b> many logic blocks with a LUT and flip-flops. They are joined by programmable wires. It is big and fast.</li>
+<li><b>LUT:</b> a small memory that stores a truth table. k inputs → 2ᵏ × 1 LUT.</li>
+<li><b>Diagram:</b> draw CPLD and FPGA blocks.</li>
+</ul>
     <figure>
       <div class="svgrow">
         <figure>
@@ -1357,31 +1434,33 @@ end</pre>
   <div class="card">
     <h3 class="q"><span>Q28. Asynchronous sequential circuits (low priority — short note).</span><span class="mk">short</span></h3>
     <ul>
-      <li>No common clock. State changes when an input changes.</li>
-      <li><b>Analysis:</b> logic diagram → transition table → primitive flow table → state reduction → check races and cycles.</li>
-      <li><b>State reduction:</b> merge compatible rows to get the minimum flow table.</li>
-    </ul>
+<li>Asynchronous circuits have no common clock.</li>
+<li>The state changes when an input changes.</li>
+<li><b>Analysis:</b> logic diagram → transition table → flow table → state reduction → check races.</li>
+<li><b>State reduction:</b> join compatible rows.</li>
+<li>Low priority.</li>
+</ul>
     <div class="flow"><span>Logic diagram</span><i>→</i><span>Transition table</span><i>→</i><span>Primitive flow table</span><i>→</i><span>State reduction</span><i>→</i><span>Races / cycles</span></div>
   </div>
 
   <div class="card">
     <h3 class="q"><span>Priority order tonight</span><span class="mk">revise first</span></h3>
     <ul>
-      <li>1. Q18 Race-around + Master-Slave JK</li>
-      <li>2. Q22 ROM types</li>
-      <li>3. Q2 Binary codes</li>
-      <li>4. Q10 Combinational analysis/design</li>
-      <li>5. Q20 Shift register conversion</li>
-      <li>6. Q26 Hamming code</li>
-      <li>7. Q23 PROM/PAL/PLA</li>
-      <li>8. Q6 K-map rules</li>
-      <li>9. Q17 SR/JK/D/T truth tables</li>
-      <li>10. Q19 Sequential design steps</li>
-      <li>11. Q7 Universal gates</li>
-      <li>12. Q11/Q12/Q13 Decoder, MUX, comparator</li>
-      <li>13. Q25 SRAM/DRAM + decoding</li>
-      <li>14. Q3/Q4 Boolean laws, minterms/maxterms</li>
-    </ul>
+<li>1. Q18 Race-around + Master-Slave JK</li>
+<li>2. Q22 ROM types</li>
+<li>3. Q2 Binary codes</li>
+<li>4. Q10 Combinational analysis/design</li>
+<li>5. Q20 Shift register conversion</li>
+<li>6. Q26 Hamming code</li>
+<li>7. Q23 PROM/PAL/PLA</li>
+<li>8. Q6 K-map rules</li>
+<li>9. Q17 SR/JK/D/T truth tables</li>
+<li>10. Q19 Sequential design steps</li>
+<li>11. Q7 Universal gates</li>
+<li>12. Q11/Q12/Q13 Decoder, MUX, comparator</li>
+<li>13. Q25 SRAM/DRAM + decoding</li>
+<li>14. Q3/Q4 Boolean laws, minterms/maxterms</li>
+</ul>
   </div>
 </div>
 <script>
